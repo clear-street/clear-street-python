@@ -16,6 +16,7 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
+from ...types.v1.feed_event_param import FeedEventParam
 from ...types.v1.omni_feed_get_feed_response import OmniFeedGetFeedResponse
 
 __all__ = ["OmniFeedResource", "AsyncOmniFeedResource"]
@@ -110,7 +111,7 @@ class OmniFeedResource(SyncAPIResource):
     def post_feed_event(
         self,
         *,
-        event: omni_feed_post_feed_event_params.Event,
+        event: FeedEventParam,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -244,7 +245,7 @@ class AsyncOmniFeedResource(AsyncAPIResource):
     async def post_feed_event(
         self,
         *,
-        event: omni_feed_post_feed_event_params.Event,
+        event: FeedEventParam,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

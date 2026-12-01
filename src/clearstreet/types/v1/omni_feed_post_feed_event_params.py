@@ -2,21 +2,13 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, Required, TypedDict
+from typing_extensions import Required, TypedDict
 
-__all__ = ["OmniFeedPostFeedEventParams", "Event"]
+from .feed_event_param import FeedEventParam
+
+__all__ = ["OmniFeedPostFeedEventParams"]
 
 
 class OmniFeedPostFeedEventParams(TypedDict, total=False):
-    event: Required[Event]
+    event: Required[FeedEventParam]
     """The event to record."""
-
-
-class Event(TypedDict, total=False):
-    """The event to record."""
-
-    item_id: Required[str]
-    """The feed item the event concerns."""
-
-    type: Required[Literal["seen", "click", "upvote", "downvote"]]
-    """What happened."""

@@ -15,6 +15,7 @@ from .message_content import MessageContent as MessageContent
 from .message_outcome import MessageOutcome as MessageOutcome
 from .response_status import ResponseStatus as ResponseStatus
 from .response_content import ResponseContent as ResponseContent
+from .conversation_mode import ConversationMode as ConversationMode
 from .context_item_param import ContextItemParam as ContextItemParam
 from .turn_context_param import TurnContextParam as TurnContextParam
 from .entitlement_resource import EntitlementResource as EntitlementResource
@@ -24,8 +25,10 @@ from .create_thread_response import CreateThreadResponse as CreateThreadResponse
 from .cancel_response_payload import CancelResponsePayload as CancelResponsePayload
 from .create_message_response import CreateMessageResponse as CreateMessageResponse
 from .create_feedback_response import CreateFeedbackResponse as CreateFeedbackResponse
+from .deep_insights_target_type import DeepInsightsTargetType as DeepInsightsTargetType
 from .entitlement_resource_list import EntitlementResourceList as EntitlementResourceList
 from .thread_get_threads_params import ThreadGetThreadsParams as ThreadGetThreadsParams
+from .deep_insights_target_param import DeepInsightsTargetParam as DeepInsightsTargetParam
 from .thread_get_messages_params import ThreadGetMessagesParams as ThreadGetMessagesParams
 from .delete_entitlement_response import DeleteEntitlementResponse as DeleteEntitlementResponse
 from .entitlement_status_resource import EntitlementStatusResource as EntitlementStatusResource

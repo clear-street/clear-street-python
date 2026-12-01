@@ -26,7 +26,6 @@ from ...types.v1 import (
     position_close_position_params,
     position_close_positions_params,
     position_get_position_instructions_params,
-    position_submit_position_instructions_params,
 )
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
@@ -42,6 +41,7 @@ from ...types.v1.position_close_position_response import PositionClosePositionRe
 from ...types.v1.position_close_positions_response import PositionClosePositionsResponse
 from ...types.v1.position_get_position_instructions_response import PositionGetPositionInstructionsResponse
 from ...types.v1.position_cancel_position_instruction_response import PositionCancelPositionInstructionResponse
+from ...types.v1.position_instruction_submission_request_param import PositionInstructionSubmissionRequestParam
 from ...types.v1.position_submit_position_instructions_response import PositionSubmitPositionInstructionsResponse
 
 __all__ = ["PositionsResource", "AsyncPositionsResource"]
@@ -338,7 +338,7 @@ class PositionsResource(SyncAPIResource):
         self,
         account_id: int,
         *,
-        instructions: Iterable[position_submit_position_instructions_params.Instruction],
+        instructions: Iterable[PositionInstructionSubmissionRequestParam],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -374,7 +374,7 @@ class PositionsResource(SyncAPIResource):
         """
         return self._post(
             path_template("/v1/accounts/{account_id}/positions/instructions", account_id=account_id),
-            body=maybe_transform(instructions, Iterable[position_submit_position_instructions_params.Instruction]),
+            body=maybe_transform(instructions, Iterable[PositionInstructionSubmissionRequestParam]),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -673,7 +673,7 @@ class AsyncPositionsResource(AsyncAPIResource):
         self,
         account_id: int,
         *,
-        instructions: Iterable[position_submit_position_instructions_params.Instruction],
+        instructions: Iterable[PositionInstructionSubmissionRequestParam],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -709,9 +709,7 @@ class AsyncPositionsResource(AsyncAPIResource):
         """
         return await self._post(
             path_template("/v1/accounts/{account_id}/positions/instructions", account_id=account_id),
-            body=await async_maybe_transform(
-                instructions, Iterable[position_submit_position_instructions_params.Instruction]
-            ),
+            body=await async_maybe_transform(instructions, Iterable[PositionInstructionSubmissionRequestParam]),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),

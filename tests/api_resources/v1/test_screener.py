@@ -442,19 +442,7 @@ class TestScreener:
                     "lookback": "ONE_DAY",
                     "period": "QUARTER",
                     "value_type": "DECIMAL",
-                },
-                {
-                    "name": "price",
-                    "lookback": "ONE_DAY",
-                    "period": "QUARTER",
-                    "value_type": "DECIMAL",
-                },
-                {
-                    "name": "volume",
-                    "lookback": "ONE_DAY",
-                    "period": "QUARTER",
-                    "value_type": "DECIMAL",
-                },
+                }
             ],
             filters=[
                 {
@@ -484,7 +472,7 @@ class TestScreener:
                     ],
                 }
             ],
-            page_size=25,
+            page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
             sort_case_sensitive=True,
             sorts=[
@@ -942,19 +930,7 @@ class TestAsyncScreener:
                     "lookback": "ONE_DAY",
                     "period": "QUARTER",
                     "value_type": "DECIMAL",
-                },
-                {
-                    "name": "price",
-                    "lookback": "ONE_DAY",
-                    "period": "QUARTER",
-                    "value_type": "DECIMAL",
-                },
-                {
-                    "name": "volume",
-                    "lookback": "ONE_DAY",
-                    "period": "QUARTER",
-                    "value_type": "DECIMAL",
-                },
+                }
             ],
             filters=[
                 {
@@ -984,7 +960,7 @@ class TestAsyncScreener:
                     ],
                 }
             ],
-            page_size=25,
+            page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
             sort_case_sensitive=True,
             sorts=[

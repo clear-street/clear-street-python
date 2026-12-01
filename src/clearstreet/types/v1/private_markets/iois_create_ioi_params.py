@@ -5,7 +5,9 @@ from __future__ import annotations
 from typing import Optional
 from typing_extensions import Required, TypedDict
 
-__all__ = ["IoisCreateIoiParams", "NdaAcceptance"]
+from .nda_acceptance_request_param import NdaAcceptanceRequestParam
+
+__all__ = ["IoisCreateIoiParams"]
 
 
 class IoisCreateIoiParams(TypedDict, total=False):
@@ -15,18 +17,5 @@ class IoisCreateIoiParams(TypedDict, total=False):
 
     offering_id: Required[str]
 
-    nda_acceptance: Optional[NdaAcceptance]
+    nda_acceptance: Optional[NdaAcceptanceRequestParam]
     """Required only when the offering's attached SPV has an NDA agreement."""
-
-
-class NdaAcceptance(TypedDict, total=False):
-    """Required only when the offering's attached SPV has an NDA agreement."""
-
-    accepted: Required[bool]
-    """Must be true; confirms affirmative assent."""
-
-    agreement_id: Required[str]
-    """Exact agreement id returned by offering detail."""
-
-    authority_confirmed: Required[bool]
-    """Must be true; confirms the signer may bind the account-holder entity."""

@@ -25,9 +25,7 @@ from ...types.v1 import (
     TrailingOffsetType,
     order_get_orders_params,
     order_replace_order_params,
-    order_submit_orders_params,
     order_get_executions_params,
-    order_preview_orders_params,
     order_cancel_all_open_orders_params,
 )
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -46,6 +44,7 @@ from ...types.v1.order_submit_orders_response import OrderSubmitOrdersResponse
 from ...types.v1.order_get_executions_response import OrderGetExecutionsResponse
 from ...types.v1.order_preview_orders_response import OrderPreviewOrdersResponse
 from ...types.v1.order_get_order_by_id_response import OrderGetOrderByIDResponse
+from ...types.v1.order_submission_request_param import OrderSubmissionRequestParam
 from ...types.v1.order_cancel_open_order_response import OrderCancelOpenOrderResponse
 from ...types.v1.order_cancel_all_open_orders_response import OrderCancelAllOpenOrdersResponse
 
@@ -402,7 +401,7 @@ class OrdersResource(SyncAPIResource):
         self,
         account_id: int,
         *,
-        preview: Iterable[order_preview_orders_params.Preview],
+        preview: Iterable[OrderSubmissionRequestParam],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -438,7 +437,7 @@ class OrdersResource(SyncAPIResource):
         """
         return self._post(
             path_template("/v1/accounts/{account_id}/orders/preview", account_id=account_id),
-            body=maybe_transform(preview, Iterable[order_preview_orders_params.Preview]),
+            body=maybe_transform(preview, Iterable[OrderSubmissionRequestParam]),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -512,7 +511,7 @@ class OrdersResource(SyncAPIResource):
         self,
         account_id: int,
         *,
-        orders: Iterable[order_submit_orders_params.Order],
+        orders: Iterable[OrderSubmissionRequestParam],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -534,7 +533,7 @@ class OrdersResource(SyncAPIResource):
         """
         return self._post(
             path_template("/v1/accounts/{account_id}/orders", account_id=account_id),
-            body=maybe_transform(orders, Iterable[order_submit_orders_params.Order]),
+            body=maybe_transform(orders, Iterable[OrderSubmissionRequestParam]),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -892,7 +891,7 @@ class AsyncOrdersResource(AsyncAPIResource):
         self,
         account_id: int,
         *,
-        preview: Iterable[order_preview_orders_params.Preview],
+        preview: Iterable[OrderSubmissionRequestParam],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -928,7 +927,7 @@ class AsyncOrdersResource(AsyncAPIResource):
         """
         return await self._post(
             path_template("/v1/accounts/{account_id}/orders/preview", account_id=account_id),
-            body=await async_maybe_transform(preview, Iterable[order_preview_orders_params.Preview]),
+            body=await async_maybe_transform(preview, Iterable[OrderSubmissionRequestParam]),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -1002,7 +1001,7 @@ class AsyncOrdersResource(AsyncAPIResource):
         self,
         account_id: int,
         *,
-        orders: Iterable[order_submit_orders_params.Order],
+        orders: Iterable[OrderSubmissionRequestParam],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1024,7 +1023,7 @@ class AsyncOrdersResource(AsyncAPIResource):
         """
         return await self._post(
             path_template("/v1/accounts/{account_id}/orders", account_id=account_id),
-            body=await async_maybe_transform(orders, Iterable[order_submit_orders_params.Order]),
+            body=await async_maybe_transform(orders, Iterable[OrderSubmissionRequestParam]),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),

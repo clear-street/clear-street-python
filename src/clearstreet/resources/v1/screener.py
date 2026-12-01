@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import typing_extensions
-from typing import Union, Iterable, Optional
+from typing import Iterable, Optional
 
 import httpx
 
-from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, Base64FileInput, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ...types.v1 import (
+    Pagination,
     screener_patch_screener_params,
     screener_create_screener_params,
     screener_search_screener_params,
@@ -24,6 +25,7 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
+from ...types.v1.pagination import Pagination
 from ...types.v1.field_ref_param import FieldRefParam
 from ...types.v1.sort_spec_param import SortSpecParam
 from ...types.v1.search_filter_param import SearchFilterParam
@@ -382,7 +384,7 @@ class ScreenerResource(SyncAPIResource):
         columns: Optional[Iterable[FieldRefParam]] | Omit = omit,
         filters: Optional[Iterable[SearchFilterParam]] | Omit = omit,
         page_size: Optional[int] | Omit = omit,
-        page_token: Union[str, Base64FileInput, None] | Omit = omit,
+        page_token: Optional[Pagination] | Omit = omit,
         sort_case_sensitive: Optional[bool] | Omit = omit,
         sorts: Optional[Iterable[SortSpecParam]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -799,7 +801,7 @@ class AsyncScreenerResource(AsyncAPIResource):
         columns: Optional[Iterable[FieldRefParam]] | Omit = omit,
         filters: Optional[Iterable[SearchFilterParam]] | Omit = omit,
         page_size: Optional[int] | Omit = omit,
-        page_token: Union[str, Base64FileInput, None] | Omit = omit,
+        page_token: Optional[Pagination] | Omit = omit,
         sort_case_sensitive: Optional[bool] | Omit = omit,
         sorts: Optional[Iterable[SortSpecParam]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

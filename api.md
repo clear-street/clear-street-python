@@ -45,6 +45,8 @@ from clearstreet.types.v1 import (
     PortfolioHistorySegment,
     PredictionMarketBalances,
     RiskSettings,
+    RiskSettingsUpdate,
+    UpdateAccountSettingsRequest,
     AccountGetAccountBalancesResponse,
     AccountGetAccountByIDResponse,
     AccountGetAccountsResponse,
@@ -285,6 +287,7 @@ Types:
 ```python
 from clearstreet.types.v1 import (
     ActionButton,
+    Capability,
     ChartPayload,
     ChartPoint,
     ChartSeries,
@@ -323,6 +326,7 @@ Types:
 
 ```python
 from clearstreet.types.v1.omni_ai import (
+    CreateEntitlementsRequest,
     DeleteEntitlementResponse,
     EntitlementAgreementResource,
     EntitlementAgreementResourceList,
@@ -330,6 +334,7 @@ from clearstreet.types.v1.omni_ai import (
     EntitlementResourceList,
     EntitlementStatusResource,
     EntitlementStatusResourceList,
+    OptOutEntitlementsRequest,
     EntitlementCreateEntitlementsResponse,
     EntitlementDeleteEntitlementResponse,
     EntitlementGetEntitlementAgreementsResponse,
@@ -354,6 +359,7 @@ Types:
 
 ```python
 from clearstreet.types.v1.omni_ai import (
+    CreateFeedbackRequest,
     CreateFeedbackResponse,
     MessageGetMessageByIDResponse,
     MessageSubmitFeedbackResponse,
@@ -394,8 +400,13 @@ Types:
 ```python
 from clearstreet.types.v1.omni_ai import (
     ContextItem,
+    ConversationMode,
+    CreateMessageRequest,
     CreateMessageResponse,
+    CreateThreadRequest,
     CreateThreadResponse,
+    DeepInsightsTarget,
+    DeepInsightsTargetType,
     Message,
     MessageContent,
     MessageContentPart,
@@ -429,11 +440,14 @@ Types:
 
 ```python
 from clearstreet.types.v1 import (
+    FeedEvent,
+    FeedEventType,
     FeedItem,
     FeedItemKind,
     FeedItemMetric,
     FeedMetricType,
     FeedPage,
+    PostFeedEventRequest,
     OmniFeedGetFeedResponse,
 )
 ```
@@ -457,6 +471,8 @@ from clearstreet.types.v1 import (
     ExecutionList,
     Fees,
     InstrumentIDOrSymbol,
+    NewOrderMultilegLegRequest,
+    NewOrderMultilegRequest,
     NewOrderRequest,
     Order,
     OrderLeg,
@@ -472,11 +488,13 @@ from clearstreet.types.v1 import (
     OrderPreviewPosition,
     OrderStatus,
     OrderStrategy,
+    OrderSubmissionRequest,
     OrderType,
     ReplaceOrderRequest,
     RequestOrderType,
     RequestPositionEffect,
     RequestTimeInForce,
+    SecurityIdentifier,
     Side,
     TimeInForce,
     TrailingOffsetType,
@@ -508,11 +526,13 @@ Types:
 
 ```python
 from clearstreet.types.v1 import (
+    ClosePositionRequest,
     Position,
     PositionInstruction,
     PositionInstructionList,
     PositionInstructionRejection,
     PositionInstructionStatus,
+    PositionInstructionSubmissionRequest,
     PositionInstructionType,
     PositionList,
     PositionType,
@@ -581,12 +601,15 @@ Types:
 
 ```python
 from clearstreet.types.v1.private_markets import (
+    CreateIoiRequest,
     IoiCompanyResource,
     IoiListingResource,
     IoiListingResourceList,
     IoiOfferingResource,
     IoiResource,
+    NdaAcceptanceRequest,
     NdaAcceptanceResource,
+    UpdateIoiRequest,
     IoisCreateIoiResponse,
     IoisGetIoisResponse,
     IoisUpdateIoiResponse,
@@ -642,6 +665,7 @@ Types:
 from clearstreet.types.v1 import (
     Catalog,
     Combination,
+    CreateScreenerRequest,
     Enums,
     FieldColumns,
     FieldKind,
@@ -657,12 +681,16 @@ from clearstreet.types.v1 import (
     ModifierDef,
     ModifierOp,
     OperatorArg,
+    Pagination,
+    PaginationParams,
+    PatchScreenerRequest,
     Rules,
     ScreenerColumn,
     ScreenerEntry,
     ScreenerEntryList,
     ScreenerRow,
     ScreenerRowList,
+    ScreenerSearchRequest,
     SearchFilter,
     SortSpec,
     Variable,
@@ -695,6 +723,8 @@ Types:
 ```python
 from clearstreet.types.v1 import (
     AddWatchlistItemData,
+    AddWatchlistItemRequest,
+    CreateWatchlistRequest,
     WatchlistDetail,
     WatchlistEntry,
     WatchlistEntryList,

@@ -26,6 +26,7 @@ from ....types.v1.private_markets import (
 from ....types.v1.private_markets.iois_get_iois_response import IoisGetIoisResponse
 from ....types.v1.private_markets.iois_create_ioi_response import IoisCreateIoiResponse
 from ....types.v1.private_markets.iois_update_ioi_response import IoisUpdateIoiResponse
+from ....types.v1.private_markets.nda_acceptance_request_param import NdaAcceptanceRequestParam
 
 __all__ = ["IoisResource", "AsyncIoisResource"]
 
@@ -61,7 +62,7 @@ class IoisResource(SyncAPIResource):
         account_id: int,
         notional_amount: str,
         offering_id: str,
-        nda_acceptance: Optional[iois_create_ioi_params.NdaAcceptance] | Omit = omit,
+        nda_acceptance: Optional[NdaAcceptanceRequestParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -184,7 +185,7 @@ class IoisResource(SyncAPIResource):
         *,
         account_id: int,
         notional_amount: str,
-        nda_acceptance: Optional[iois_update_ioi_params.NdaAcceptance] | Omit = omit,
+        nda_acceptance: Optional[NdaAcceptanceRequestParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -260,7 +261,7 @@ class AsyncIoisResource(AsyncAPIResource):
         account_id: int,
         notional_amount: str,
         offering_id: str,
-        nda_acceptance: Optional[iois_create_ioi_params.NdaAcceptance] | Omit = omit,
+        nda_acceptance: Optional[NdaAcceptanceRequestParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -387,7 +388,7 @@ class AsyncIoisResource(AsyncAPIResource):
         *,
         account_id: int,
         notional_amount: str,
-        nda_acceptance: Optional[iois_update_ioi_params.NdaAcceptance] | Omit = omit,
+        nda_acceptance: Optional[NdaAcceptanceRequestParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

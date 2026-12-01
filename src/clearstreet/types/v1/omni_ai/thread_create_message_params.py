@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from typing import List, Optional
-from typing_extensions import Literal, Required, TypedDict
+from typing_extensions import Required, TypedDict
 
+from ..capability import Capability
 from .turn_context_param import TurnContextParam
 
 __all__ = ["ThreadCreateMessageParams"]
@@ -20,7 +21,7 @@ class ThreadCreateMessageParams(TypedDict, total=False):
     authoritative even when another account is selected.
     """
 
-    capabilities: List[Literal["PREFILL_ORDER", "OPEN_CHART", "OPEN_SCREENER", "OPEN_ENTITLEMENT_CONSENT", "RENDER_UI"]]
+    capabilities: List[Capability]
 
     context: Optional[TurnContextParam]
     """Snapshots for this instant-chat message.

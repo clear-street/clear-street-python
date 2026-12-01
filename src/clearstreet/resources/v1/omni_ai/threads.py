@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from typing import List, Union, Optional
-from typing_extensions import Literal
 
 import httpx
 
@@ -19,6 +18,7 @@ from ...._response import (
 )
 from ...._base_client import make_request_options
 from ....types.v1.omni_ai import (
+    ConversationMode,
     thread_get_threads_params,
     thread_get_messages_params,
     thread_create_thread_params,
@@ -26,7 +26,10 @@ from ....types.v1.omni_ai import (
     thread_get_thread_by_id_params,
     thread_get_thread_response_params,
 )
+from ....types.v1.capability import Capability
+from ....types.v1.omni_ai.conversation_mode import ConversationMode
 from ....types.v1.omni_ai.turn_context_param import TurnContextParam
+from ....types.v1.omni_ai.deep_insights_target_param import DeepInsightsTargetParam
 from ....types.v1.omni_ai.thread_get_threads_response import ThreadGetThreadsResponse
 from ....types.v1.omni_ai.thread_get_messages_response import ThreadGetMessagesResponse
 from ....types.v1.omni_ai.thread_create_thread_response import ThreadCreateThreadResponse
@@ -68,10 +71,7 @@ class ThreadsResource(SyncAPIResource):
         *,
         text: str,
         account_id: Optional[int] | Omit = omit,
-        capabilities: List[
-            Literal["PREFILL_ORDER", "OPEN_CHART", "OPEN_SCREENER", "OPEN_ENTITLEMENT_CONSENT", "RENDER_UI"]
-        ]
-        | Omit = omit,
+        capabilities: List[Capability] | Omit = omit,
         context: Optional[TurnContextParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -135,14 +135,11 @@ class ThreadsResource(SyncAPIResource):
     def create_thread(
         self,
         *,
-        type: Literal["instant", "deep_insights"],
+        type: ConversationMode,
         account_id: Optional[int] | Omit = omit,
-        capabilities: List[
-            Literal["PREFILL_ORDER", "OPEN_CHART", "OPEN_SCREENER", "OPEN_ENTITLEMENT_CONSENT", "RENDER_UI"]
-        ]
-        | Omit = omit,
+        capabilities: List[Capability] | Omit = omit,
         context: Optional[TurnContextParam] | Omit = omit,
-        target: Optional[thread_create_thread_params.Target] | Omit = omit,
+        target: Optional[DeepInsightsTargetParam] | Omit = omit,
         text: Optional[str] | Omit = omit,
         thesis: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -465,10 +462,7 @@ class AsyncThreadsResource(AsyncAPIResource):
         *,
         text: str,
         account_id: Optional[int] | Omit = omit,
-        capabilities: List[
-            Literal["PREFILL_ORDER", "OPEN_CHART", "OPEN_SCREENER", "OPEN_ENTITLEMENT_CONSENT", "RENDER_UI"]
-        ]
-        | Omit = omit,
+        capabilities: List[Capability] | Omit = omit,
         context: Optional[TurnContextParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -532,14 +526,11 @@ class AsyncThreadsResource(AsyncAPIResource):
     async def create_thread(
         self,
         *,
-        type: Literal["instant", "deep_insights"],
+        type: ConversationMode,
         account_id: Optional[int] | Omit = omit,
-        capabilities: List[
-            Literal["PREFILL_ORDER", "OPEN_CHART", "OPEN_SCREENER", "OPEN_ENTITLEMENT_CONSENT", "RENDER_UI"]
-        ]
-        | Omit = omit,
+        capabilities: List[Capability] | Omit = omit,
         context: Optional[TurnContextParam] | Omit = omit,
-        target: Optional[thread_create_thread_params.Target] | Omit = omit,
+        target: Optional[DeepInsightsTargetParam] | Omit = omit,
         text: Optional[str] | Omit = omit,
         thesis: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

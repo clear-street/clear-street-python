@@ -25,6 +25,7 @@ from .field_ref import FieldRef as FieldRef
 from .order_leg import OrderLeg as OrderLeg
 from .sort_spec import SortSpec as SortSpec
 from .tick_rule import TickRule as TickRule
+from .capability import Capability as Capability
 from .charged_by import ChargedBy as ChargedBy
 from .data_chart import DataChart as DataChart
 from .field_kind import FieldKind as FieldKind
@@ -33,6 +34,7 @@ from .instrument import Instrument as Instrument
 from .metric_key import MetricKey as MetricKey
 from .order_list import OrderList as OrderList
 from .order_type import OrderType as OrderType
+from .pagination import Pagination as Pagination
 from .spv_detail import SpvDetail as SpvDetail
 from .ui_payload import UiPayload as UiPayload
 from .chart_point import ChartPoint as ChartPoint
@@ -91,6 +93,7 @@ from .order_strategy import OrderStrategy as OrderStrategy
 from .screener_entry import ScreenerEntry as ScreenerEntry
 from .variable_param import VariableParam as VariableParam
 from .account_subtype import AccountSubtype as AccountSubtype
+from .feed_event_type import FeedEventType as FeedEventType
 from .field_ref_param import FieldRefParam as FieldRefParam
 from .filter_operator import FilterOperator as FilterOperator
 from .instrument_core import InstrumentCore as InstrumentCore
@@ -103,6 +106,7 @@ from .company_category import CompanyCategory as CompanyCategory
 from .company_citation import CompanyCitation as CompanyCitation
 from .company_customer import CompanyCustomer as CompanyCustomer
 from .entitlement_code import EntitlementCode as EntitlementCode
+from .feed_event_param import FeedEventParam as FeedEventParam
 from .feed_item_metric import FeedItemMetric as FeedItemMetric
 from .feed_metric_type import FeedMetricType as FeedMetricType
 from .metric_frequency import MetricFrequency as MetricFrequency
@@ -139,6 +143,7 @@ from .order_preview_entry import OrderPreviewEntry as OrderPreviewEntry
 from .order_preview_error import OrderPreviewError as OrderPreviewError
 from .screener_entry_list import ScreenerEntryList as ScreenerEntryList
 from .search_filter_param import SearchFilterParam as SearchFilterParam
+from .security_identifier import SecurityIdentifier as SecurityIdentifier
 from .shortable_attribute import ShortableAttribute as ShortableAttribute
 from .account_balances_sma import AccountBalancesSma as AccountBalancesSma
 from .account_balances_sod import AccountBalancesSod as AccountBalancesSod
@@ -217,6 +222,7 @@ from .order_replace_order_params import OrderReplaceOrderParams as OrderReplaceO
 from .order_submit_orders_params import OrderSubmitOrdersParams as OrderSubmitOrdersParams
 from .portfolio_history_response import PortfolioHistoryResponse as PortfolioHistoryResponse
 from .prediction_market_balances import PredictionMarketBalances as PredictionMarketBalances
+from .risk_settings_update_param import RiskSettingsUpdateParam as RiskSettingsUpdateParam
 from .account_get_accounts_params import AccountGetAccountsParams as AccountGetAccountsParams
 from .calendar_get_clock_response import CalendarGetClockResponse as CalendarGetClockResponse
 from .content_part_custom_payload import ContentPartCustomPayload as ContentPartCustomPayload
@@ -244,6 +250,7 @@ from .instrument_cash_flow_statement import InstrumentCashFlowStatement as Instr
 from .instrument_earnings_transcript import InstrumentEarningsTranscript as InstrumentEarningsTranscript
 from .locate_get_locate_rates_params import LocateGetLocateRatesParams as LocateGetLocateRatesParams
 from .order_get_order_by_id_response import OrderGetOrderByIDResponse as OrderGetOrderByIDResponse
+from .order_submission_request_param import OrderSubmissionRequestParam as OrderSubmissionRequestParam
 from .position_close_position_params import PositionClosePositionParams as PositionClosePositionParams
 from .position_instruction_rejection import PositionInstructionRejection as PositionInstructionRejection
 from .screener_patch_screener_params import ScreenerPatchScreenerParams as ScreenerPatchScreenerParams
@@ -259,6 +266,7 @@ from .api_version_get_version_response import APIVersionGetVersionResponse as AP
 from .instrument_income_statement_list import InstrumentIncomeStatementList as InstrumentIncomeStatementList
 from .locate_get_locate_by_id_response import LocateGetLocateByIDResponse as LocateGetLocateByIDResponse
 from .locate_get_locate_rates_response import LocateGetLocateRatesResponse as LocateGetLocateRatesResponse
+from .new_order_multileg_request_param import NewOrderMultilegRequestParam as NewOrderMultilegRequestParam
 from .omni_feed_post_feed_event_params import OmniFeedPostFeedEventParams as OmniFeedPostFeedEventParams
 from .order_cancel_open_order_response import OrderCancelOpenOrderResponse as OrderCancelOpenOrderResponse
 from .position_close_position_response import PositionClosePositionResponse as PositionClosePositionResponse
@@ -286,6 +294,7 @@ from .watchlist_delete_watchlist_response import WatchlistDeleteWatchlistRespons
 from .account_get_portfolio_history_params import AccountGetPortfolioHistoryParams as AccountGetPortfolioHistoryParams
 from .account_patch_account_by_id_response import AccountPatchAccountByIDResponse as AccountPatchAccountByIDResponse
 from .instrument_search_instruments_params import InstrumentSearchInstrumentsParams as InstrumentSearchInstrumentsParams
+from .new_order_multileg_leg_request_param import NewOrderMultilegLegRequestParam as NewOrderMultilegLegRequestParam
 from .screener_get_screener_by_id_response import ScreenerGetScreenerByIDResponse as ScreenerGetScreenerByIDResponse
 from .account_get_account_balances_response import (
     AccountGetAccountBalancesResponse as AccountGetAccountBalancesResponse,
@@ -388,6 +397,9 @@ from .instrument_get_prediction_categories_response import (
 )
 from .position_cancel_position_instruction_response import (
     PositionCancelPositionInstructionResponse as PositionCancelPositionInstructionResponse,
+)
+from .position_instruction_submission_request_param import (
+    PositionInstructionSubmissionRequestParam as PositionInstructionSubmissionRequestParam,
 )
 from .calendar_get_economic_events_calendar_response import (
     CalendarGetEconomicEventsCalendarResponse as CalendarGetEconomicEventsCalendarResponse,
