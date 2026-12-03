@@ -36,9 +36,6 @@ class NonTradeActivity(BaseModel):
     effective_date: date
     """Effective date for the activity"""
 
-    instrument_type: SecurityType
-    """The security type."""
-
     memo: str
     """Memo"""
 
@@ -58,6 +55,12 @@ class NonTradeActivity(BaseModel):
 
     instrument_id: Optional[str] = None
     """Instrument identifier.
+
+    Omitted when the activity has no single resolvable instrument.
+    """
+
+    instrument_type: Optional[SecurityType] = None
+    """The security type.
 
     Omitted when the activity has no single resolvable instrument.
     """
