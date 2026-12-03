@@ -54,8 +54,10 @@ from .filter_value import FilterValue as FilterValue
 from .listing_type import ListingType as ListingType
 from .modifier_arg import ModifierArg as ModifierArg
 from .modifier_def import ModifierDef as ModifierDef
+from .oco_response import OcoResponse as OcoResponse
 from .operator_arg import OperatorArg as OperatorArg
 from .order_status import OrderStatus as OrderStatus
+from .oto_response import OtoResponse as OtoResponse
 from .price_target import PriceTarget as PriceTarget
 from .screener_row import ScreenerRow as ScreenerRow
 from .variable_def import VariableDef as VariableDef
@@ -200,6 +202,7 @@ from .company_document_relation import CompanyDocumentRelation as CompanyDocumen
 from .company_document_resource import CompanyDocumentResource as CompanyDocumentResource
 from .company_narrative_section import CompanyNarrativeSection as CompanyNarrativeSection
 from .content_part_text_payload import ContentPartTextPayload as ContentPartTextPayload
+from .contingent_order_response import ContingentOrderResponse as ContingentOrderResponse
 from .entitlement_agreement_key import EntitlementAgreementKey as EntitlementAgreementKey
 from .instrument_dividend_event import InstrumentDividendEvent as InstrumentDividendEvent
 from .instrument_event_envelope import InstrumentEventEnvelope as InstrumentEventEnvelope
@@ -228,6 +231,8 @@ from .calendar_get_clock_response import CalendarGetClockResponse as CalendarGet
 from .content_part_custom_payload import ContentPartCustomPayload as ContentPartCustomPayload
 from .instrument_income_statement import InstrumentIncomeStatement as InstrumentIncomeStatement
 from .locate_get_locates_response import LocateGetLocatesResponse as LocateGetLocatesResponse
+from .new_order_oco_request_param import NewOrderOcoRequestParam as NewOrderOcoRequestParam
+from .new_order_oto_request_param import NewOrderOtoRequestParam as NewOrderOtoRequestParam
 from .omni_feed_get_feed_response import OmniFeedGetFeedResponse as OmniFeedGetFeedResponse
 from .order_get_executions_params import OrderGetExecutionsParams as OrderGetExecutionsParams
 from .order_preview_orders_params import OrderPreviewOrdersParams as OrderPreviewOrdersParams

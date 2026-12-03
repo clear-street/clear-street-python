@@ -463,6 +463,7 @@ Types:
 
 ```python
 from clearstreet.types.v1 import (
+    ContingentOrderResponse,
     EventContractExecution,
     EventContractOrder,
     EventContractSide,
@@ -473,7 +474,10 @@ from clearstreet.types.v1 import (
     InstrumentIDOrSymbol,
     NewOrderMultilegLegRequest,
     NewOrderMultilegRequest,
+    NewOrderOcoRequest,
+    NewOrderOtoRequest,
     NewOrderRequest,
+    OcoResponse,
     Order,
     OrderLeg,
     OrderList,
@@ -490,6 +494,7 @@ from clearstreet.types.v1 import (
     OrderStrategy,
     OrderSubmissionRequest,
     OrderType,
+    OtoResponse,
     ReplaceOrderRequest,
     RequestOrderType,
     RequestPositionEffect,

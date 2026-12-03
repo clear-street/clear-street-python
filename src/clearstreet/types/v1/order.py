@@ -1,5 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, Dict, List, Optional
 from datetime import datetime
 from typing_extensions import Literal
@@ -102,6 +104,9 @@ class Order(BaseModel):
     positive, net credit negative, zero possible. When a null/undefined value is
     observed, it indicates that there is no available data.
     """
+
+    contingent_order: Optional["ContingentOrderResponse"] = None
+    """A submitted order, as returned in response to an order request."""
 
     details: Optional[List[str]] = None
     """Contains execution, rejection or cancellation details, if any"""
@@ -245,3 +250,6 @@ class Order(BaseModel):
     Type of the underlying instrument, alongside `underlying_instrument_id`. When a
     null/undefined value is observed, it indicates it does not apply.
     """
+
+
+from .contingent_order_response import ContingentOrderResponse

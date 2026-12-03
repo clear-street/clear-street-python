@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import Iterable
 from typing_extensions import Required, TypedDict
 
-from .order_submission_request_param import OrderSubmissionRequestParam
-
 __all__ = ["OrderPreviewOrdersParams"]
 
 
 class OrderPreviewOrdersParams(TypedDict, total=False):
-    preview: Required[Iterable[OrderSubmissionRequestParam]]
+    preview: Required[Iterable["OrderSubmissionRequestParam"]]
+
+
+from .order_submission_request_param import OrderSubmissionRequestParam
