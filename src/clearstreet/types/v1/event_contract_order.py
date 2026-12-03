@@ -11,26 +11,31 @@ __all__ = ["EventContractOrder"]
 
 class EventContractOrder(BaseModel):
     """
-    Effective action from the recorded order classification, with NO-relative prices.
+    Effective action from the recorded order classification, with prices for the displayed outcome.
+    NO prices are the cached payout minus the corresponding YES price. The payout defaults to $1
+    when unavailable from the instrument cache.
     Existing top-level side and prices retain their YES-based meaning.
     """
 
     action: Side
-    """BUY or SELL of `contract_side`, recorded when the order was classified."""
-
-    contract_side: EventContractSide
-    """Contract the effective action buys or sells."""
-
-    no_average_fill_price: Optional[str] = None
-    """Contract payout minus the existing YES average fill price.
-
-    Omitted before any fill or when payout data is unavailable. When a
-    null/undefined value is observed, it indicates that there is no available data.
+    """
+    BUY or SELL of `outcome_side` based on the order's recorded classification. The
+    label can change if the engine reclassifies a queued order at release.
     """
 
-    no_limit_price: Optional[str] = None
-    """Contract payout minus the existing YES limit price.
+    outcome_side: EventContractSide
+    """Contract the effective action buys or sells."""
 
-    Omitted for market orders or when payout data is unavailable. When a
-    null/undefined value is observed, it indicates that there is no available data.
+    average_fill_price: Optional[str] = None
+    """Average fill price for `outcome_side`.
+
+    Omitted before the first fill. When a null/undefined value is observed, it
+    indicates that there is no available data.
+    """
+
+    limit_price: Optional[str] = None
+    """Limit price for `outcome_side`.
+
+    Omitted if there is no limit price. When a null/undefined value is observed, it
+    indicates that there is no available data.
     """

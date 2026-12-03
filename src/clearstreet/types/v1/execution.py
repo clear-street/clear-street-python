@@ -35,9 +35,11 @@ class Execution(BaseModel):
     transaction_time: datetime
     """Transaction timestamp in nanosecond precision (UTC)."""
 
-    event_contract: Optional[EventContractExecution] = None
+    event_contract_view: Optional[EventContractExecution] = None
     """
-    Effective action inherited from the parent order, with a NO-relative fill price.
+    Effective action inherited from the parent order, with a fill price for the
+    displayed outcome. The NO fill price is the cached payout minus the YES fill
+    price. The payout defaults to $1 when unavailable from the instrument cache.
     This is the order's classification, not a per-fill open/close accounting
     attribution.
     """

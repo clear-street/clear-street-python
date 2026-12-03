@@ -111,10 +111,12 @@ class Order(BaseModel):
     details: Optional[List[str]] = None
     """Contains execution, rejection or cancellation details, if any"""
 
-    event_contract: Optional[EventContractOrder] = None
+    event_contract_view: Optional[EventContractOrder] = None
     """
-    Effective action from the recorded order classification, with NO-relative
-    prices. Existing top-level side and prices retain their YES-based meaning.
+    Effective action from the recorded order classification, with prices for the
+    displayed outcome. NO prices are the cached payout minus the corresponding YES
+    price. The payout defaults to $1 when unavailable from the instrument cache.
+    Existing top-level side and prices retain their YES-based meaning.
     """
 
     expires_at: Optional[datetime] = None
