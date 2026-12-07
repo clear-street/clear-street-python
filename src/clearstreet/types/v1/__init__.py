@@ -25,6 +25,7 @@ from .field_ref import FieldRef as FieldRef
 from .order_leg import OrderLeg as OrderLeg
 from .sort_spec import SortSpec as SortSpec
 from .tick_rule import TickRule as TickRule
+from .ui_status import UiStatus as UiStatus
 from .capability import Capability as Capability
 from .charged_by import ChargedBy as ChargedBy
 from .data_chart import DataChart as DataChart

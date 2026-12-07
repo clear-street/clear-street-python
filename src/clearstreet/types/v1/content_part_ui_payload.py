@@ -13,4 +13,9 @@ class ContentPartUiPayload(BaseModel):
     """
 
     payload: UiPayload
-    """Model-composed UI, built only from Omni's built-in component catalog."""
+    """Model-composed UI, built only from Omni's built-in component catalog.
+
+    Omni composes a UI in the background after the response is saved, so a UI can be
+    `pending` when you first read the message. Read the message again until no `ui`
+    part is `pending`.
+    """
