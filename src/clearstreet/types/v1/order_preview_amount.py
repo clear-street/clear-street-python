@@ -12,7 +12,10 @@ class OrderPreviewAmount(BaseModel):
     """Monetary size of the previewed order."""
 
     gross_amount: str
-    """Total cash impact of the order before estimated fees and commissions."""
+    """Total cash impact of the order before estimated fees and commissions.
+
+    For a sale, what its fills receive.
+    """
 
     net_amount: str
     """
