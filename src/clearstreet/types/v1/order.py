@@ -18,6 +18,7 @@ from .time_in_force import TimeInForce
 from ..security_type import SecurityType
 from .event_contract_order import EventContractOrder
 from .trailing_offset_type import TrailingOffsetType
+from .request_position_effect import RequestPositionEffect
 
 __all__ = ["Order", "Strategy"]
 
@@ -173,6 +174,15 @@ class Order(BaseModel):
     """
     Limit price (for LIMIT and STOP_LIMIT orders) When a null/undefined value is
     observed, it indicates it does not apply.
+    """
+
+    position_effect: Optional[RequestPositionEffect] = None
+    """
+    Whether the order opens or closes a position, as determined when the order was
+    accepted. A `SELL` that opens a position is a short sale; a `BUY` that closes
+    one covers a short. `null` for a multileg order, whose legs report their own
+    `position_effect`. When a null/undefined value is observed, it indicates it does
+    not apply.
     """
 
     releases_at: Optional[datetime] = None
