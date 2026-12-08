@@ -43,3 +43,10 @@ class TradingSessions(BaseModel):
     Regular trading session schedule, null if holiday/weekend When a null/undefined
     value is observed, it indicates it does not apply.
     """
+
+    weekend: Optional[SessionSchedule] = None
+    """
+    Weekend session schedule, present only for the first trading day after a
+    weekend; null otherwise When a null/undefined value is observed, it indicates it
+    does not apply.
+    """

@@ -26,7 +26,10 @@ class MarketHoursDetail(BaseModel):
     """Human-readable market name"""
 
     next_sessions: TradingSessions
-    """Next trading day's session schedules (without time_until fields)"""
+    """
+    Next trading day's session schedules, with time_until fields when `date` is
+    today
+    """
 
     status: MarketStatus
     """Market status information"""
