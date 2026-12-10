@@ -58,6 +58,12 @@ class PredictionMarket(BaseModel):
     full_title: Optional[str] = None
     """Full title of the market, event and market together."""
 
+    last_price: Optional[str] = None
+    """Last traded price of the YES side, in dollars per contract.
+
+    `0` when the market has never traded. Absent when no value is stored.
+    """
+
     open_at: Optional[datetime] = None
     """When trading opens."""
 
@@ -71,6 +77,12 @@ class PredictionMarket(BaseModel):
     predicate: Optional[str] = None
     """The question the market resolves."""
 
+    previous_price: Optional[str] = None
+    """Price of the YES side a day ago, in dollars per contract.
+
+    Absent when no value is stored.
+    """
+
     rules_primary: Optional[str] = None
     """Primary rules of the market."""
 
@@ -83,5 +95,17 @@ class PredictionMarket(BaseModel):
     Set only when `status` is `SETTLED`, and absent otherwise.
     """
 
+    stats_updated_at: Optional[datetime] = None
+    """When the volume and price values were last refreshed.
+
+    Absent when the market has no stored values.
+    """
+
     title: Optional[str] = None
     """Short title of the market, for example the name of the candidate."""
+
+    volume: Optional[str] = None
+    """Contracts traded over the market's lifetime. Absent when no value is stored."""
+
+    volume_24h: Optional[str] = None
+    """Contracts traded in the last 24 hours. Absent when no value is stored."""

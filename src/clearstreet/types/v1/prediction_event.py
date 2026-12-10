@@ -25,3 +25,16 @@ class PredictionEvent(BaseModel):
 
     title: Optional[str] = None
     """The question of the event's first listable market, by symbol."""
+
+    volume: Optional[str] = None
+    """Contracts traded over the lifetime of the event's markets in the listing,
+    summed.
+
+    Absent when no market has a stored value.
+    """
+
+    volume_24h: Optional[str] = None
+    """
+    Contracts traded in the last 24 hours across the event's markets in the listing,
+    summed. Absent when no market has a stored value.
+    """

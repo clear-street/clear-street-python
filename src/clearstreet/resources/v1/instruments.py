@@ -324,12 +324,13 @@ class InstrumentsResource(SyncAPIResource):
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
         market_ids: str | Omit = omit,
+        min_volume_24h: str | Omit = omit,
         open_at: instrument_get_prediction_events_params.OpenAt | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         search: str | Omit = omit,
         series_codes: str | Omit = omit,
-        sort_by: Literal["OPEN_AT", "CLOSE_AT"] | Omit = omit,
+        sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -406,6 +407,10 @@ class InstrumentsResource(SyncAPIResource):
               markets, in any status; the other filters still apply. Ids that match no market
               are reported: `207`, or `404` when none match.
 
+          min_volume_24h: Keeps events whose markets in the listing traded at least this many contracts in
+              the last 24 hours, summed. Events with no stored volume are dropped. Must not be
+              negative.
+
           page_size: The number of items to return per page. Only used when page_token is not
               provided. A value of 0 is rejected; a value above the maximum is treated as the
               maximum.
@@ -421,7 +426,8 @@ class InstrumentsResource(SyncAPIResource):
 
           series_codes: Comma-separated series codes. Keeps events of those series, ignoring case.
 
-          sort_by: Sort key. Defaults to relevance when `search` is set, else the event code. Ties
+          sort_by: Sort key. Defaults to relevance when `search` is set, else the event code.
+              Events with no value for a volume or move key come last in both directions. Ties
               break on event code ascending.
 
           sort_direction: Sort direction. Defaults to ascending. Ignored when sorting by relevance.
@@ -454,6 +460,7 @@ class InstrumentsResource(SyncAPIResource):
                         "include_markets": include_markets,
                         "include_settled": include_settled,
                         "market_ids": market_ids,
+                        "min_volume_24h": min_volume_24h,
                         "open_at": open_at,
                         "page_size": page_size,
                         "page_token": page_token,
@@ -474,8 +481,11 @@ class InstrumentsResource(SyncAPIResource):
         *,
         event_code: str | Omit = omit,
         market_ids: str | Omit = omit,
+        min_volume_24h: str | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
+        sort_by: Literal["VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
+        sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -488,15 +498,22 @@ class InstrumentsResource(SyncAPIResource):
         > **Alpha** — this endpoint is experimental and may change or be removed at any
         > time.
 
-        Looks up prediction markets in any status, by `market_ids` (1-100 market ids or
-        tickers) or by `event_code`. Exactly one of the two is required. Markets are
-        ordered by symbol.
+        Looks up prediction markets by `market_ids` (1-100 market ids or tickers, in any
+        status) or by `event_code`. The two are mutually exclusive. With neither, lists
+        the listable markets, `OPEN` by default and `UNOPENED` on request. Markets are
+        ordered by symbol unless `sort_by` is set.
 
         `statuses` keeps markets in any listed status. It defaults to `OPEN` with
-        `event_code` and to every status with `market_ids`.
+        `event_code` or no selector, and to every status with `market_ids`. With no
+        selector only `OPEN` and `UNOPENED` are accepted.
 
-        With `event_code`, pages carry no totals: follow `next_page_token` until it is
-        absent. `market_ids` lookups are not paginated and ignore page parameters.
+        `sort_by` orders by lifetime volume, 24 hour volume, or the 24 hour price move,
+        and `min_volume_24h` keeps markets with at least that 24 hour volume. Neither
+        combines with `market_ids`. Each market carries its stored `volume`,
+        `volume_24h`, `last_price` and `previous_price` when known.
+
+        Without `market_ids`, pages carry no totals: follow `next_page_token` until it
+        is absent. `market_ids` lookups are not paginated and ignore page parameters.
 
         With `market_ids`, ids that match no market are reported: `207` with the markets
         found and the missing ids in `error.details`, or `404` when none matched. A
@@ -508,10 +525,14 @@ class InstrumentsResource(SyncAPIResource):
 
         Args:
           event_code: Event code; returns the markets of the event. Mutually exclusive with
-              `market_ids`.
+              `market_ids`. With neither, returns every listable market.
 
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually
-              exclusive with `event_code`.
+              exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction`
+              or `min_volume_24h`.
+
+          min_volume_24h: Keeps markets traded at least this many contracts in the last 24 hours. Markets
+              with no stored volume are dropped. Must not be negative.
 
           page_size: The number of items to return per page. Only used when page_token is not
               provided. A value of 0 is rejected; a value above the maximum is treated as the
@@ -520,9 +541,16 @@ class InstrumentsResource(SyncAPIResource):
           page_token: Token for retrieving the next or previous page of results. Contains encoded
               pagination state; when provided, page_size is ignored.
 
+          sort_by: Sort key. Defaults to the market ticker. Markets with no value for the key come
+              last in both directions. Ties break on market ticker ascending. Not combinable
+              with `market_ids`.
+
+          sort_direction: Sort direction. Defaults to ascending.
+
           statuses: Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
-              `SETTLED`. Defaults to `OPEN` with `event_code` and to every status with
-              `market_ids`. Unrecognized values are ignored.
+              `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
+              status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
+              accepted. Unrecognized values are ignored.
 
           extra_headers: Send extra headers
 
@@ -543,8 +571,11 @@ class InstrumentsResource(SyncAPIResource):
                     {
                         "event_code": event_code,
                         "market_ids": market_ids,
+                        "min_volume_24h": min_volume_24h,
                         "page_size": page_size,
                         "page_token": page_token,
+                        "sort_by": sort_by,
+                        "sort_direction": sort_direction,
                         "statuses": statuses,
                     },
                     instrument_get_prediction_markets_params.InstrumentGetPredictionMarketsParams,
@@ -974,12 +1005,13 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
         market_ids: str | Omit = omit,
+        min_volume_24h: str | Omit = omit,
         open_at: instrument_get_prediction_events_params.OpenAt | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         search: str | Omit = omit,
         series_codes: str | Omit = omit,
-        sort_by: Literal["OPEN_AT", "CLOSE_AT"] | Omit = omit,
+        sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1056,6 +1088,10 @@ class AsyncInstrumentsResource(AsyncAPIResource):
               markets, in any status; the other filters still apply. Ids that match no market
               are reported: `207`, or `404` when none match.
 
+          min_volume_24h: Keeps events whose markets in the listing traded at least this many contracts in
+              the last 24 hours, summed. Events with no stored volume are dropped. Must not be
+              negative.
+
           page_size: The number of items to return per page. Only used when page_token is not
               provided. A value of 0 is rejected; a value above the maximum is treated as the
               maximum.
@@ -1071,7 +1107,8 @@ class AsyncInstrumentsResource(AsyncAPIResource):
 
           series_codes: Comma-separated series codes. Keeps events of those series, ignoring case.
 
-          sort_by: Sort key. Defaults to relevance when `search` is set, else the event code. Ties
+          sort_by: Sort key. Defaults to relevance when `search` is set, else the event code.
+              Events with no value for a volume or move key come last in both directions. Ties
               break on event code ascending.
 
           sort_direction: Sort direction. Defaults to ascending. Ignored when sorting by relevance.
@@ -1104,6 +1141,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
                         "include_markets": include_markets,
                         "include_settled": include_settled,
                         "market_ids": market_ids,
+                        "min_volume_24h": min_volume_24h,
                         "open_at": open_at,
                         "page_size": page_size,
                         "page_token": page_token,
@@ -1124,8 +1162,11 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         *,
         event_code: str | Omit = omit,
         market_ids: str | Omit = omit,
+        min_volume_24h: str | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
+        sort_by: Literal["VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
+        sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1138,15 +1179,22 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         > **Alpha** — this endpoint is experimental and may change or be removed at any
         > time.
 
-        Looks up prediction markets in any status, by `market_ids` (1-100 market ids or
-        tickers) or by `event_code`. Exactly one of the two is required. Markets are
-        ordered by symbol.
+        Looks up prediction markets by `market_ids` (1-100 market ids or tickers, in any
+        status) or by `event_code`. The two are mutually exclusive. With neither, lists
+        the listable markets, `OPEN` by default and `UNOPENED` on request. Markets are
+        ordered by symbol unless `sort_by` is set.
 
         `statuses` keeps markets in any listed status. It defaults to `OPEN` with
-        `event_code` and to every status with `market_ids`.
+        `event_code` or no selector, and to every status with `market_ids`. With no
+        selector only `OPEN` and `UNOPENED` are accepted.
 
-        With `event_code`, pages carry no totals: follow `next_page_token` until it is
-        absent. `market_ids` lookups are not paginated and ignore page parameters.
+        `sort_by` orders by lifetime volume, 24 hour volume, or the 24 hour price move,
+        and `min_volume_24h` keeps markets with at least that 24 hour volume. Neither
+        combines with `market_ids`. Each market carries its stored `volume`,
+        `volume_24h`, `last_price` and `previous_price` when known.
+
+        Without `market_ids`, pages carry no totals: follow `next_page_token` until it
+        is absent. `market_ids` lookups are not paginated and ignore page parameters.
 
         With `market_ids`, ids that match no market are reported: `207` with the markets
         found and the missing ids in `error.details`, or `404` when none matched. A
@@ -1158,10 +1206,14 @@ class AsyncInstrumentsResource(AsyncAPIResource):
 
         Args:
           event_code: Event code; returns the markets of the event. Mutually exclusive with
-              `market_ids`.
+              `market_ids`. With neither, returns every listable market.
 
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually
-              exclusive with `event_code`.
+              exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction`
+              or `min_volume_24h`.
+
+          min_volume_24h: Keeps markets traded at least this many contracts in the last 24 hours. Markets
+              with no stored volume are dropped. Must not be negative.
 
           page_size: The number of items to return per page. Only used when page_token is not
               provided. A value of 0 is rejected; a value above the maximum is treated as the
@@ -1170,9 +1222,16 @@ class AsyncInstrumentsResource(AsyncAPIResource):
           page_token: Token for retrieving the next or previous page of results. Contains encoded
               pagination state; when provided, page_size is ignored.
 
+          sort_by: Sort key. Defaults to the market ticker. Markets with no value for the key come
+              last in both directions. Ties break on market ticker ascending. Not combinable
+              with `market_ids`.
+
+          sort_direction: Sort direction. Defaults to ascending.
+
           statuses: Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
-              `SETTLED`. Defaults to `OPEN` with `event_code` and to every status with
-              `market_ids`. Unrecognized values are ignored.
+              `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
+              status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
+              accepted. Unrecognized values are ignored.
 
           extra_headers: Send extra headers
 
@@ -1193,8 +1252,11 @@ class AsyncInstrumentsResource(AsyncAPIResource):
                     {
                         "event_code": event_code,
                         "market_ids": market_ids,
+                        "min_volume_24h": min_volume_24h,
                         "page_size": page_size,
                         "page_token": page_token,
+                        "sort_by": sort_by,
+                        "sort_direction": sort_direction,
                         "statuses": statuses,
                     },
                     instrument_get_prediction_markets_params.InstrumentGetPredictionMarketsParams,

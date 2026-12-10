@@ -37,6 +37,13 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     that match no market are reported: `207`, or `404` when none match.
     """
 
+    min_volume_24h: str
+    """
+    Keeps events whose markets in the listing traded at least this many contracts in
+    the last 24 hours, summed. Events with no stored volume are dropped. Must not be
+    negative.
+    """
+
     open_at: OpenAt
 
     page_size: int
@@ -64,11 +71,12 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     series_codes: str
     """Comma-separated series codes. Keeps events of those series, ignoring case."""
 
-    sort_by: Literal["OPEN_AT", "CLOSE_AT"]
+    sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"]
     """Sort key.
 
-    Defaults to relevance when `search` is set, else the event code. Ties break on
-    event code ascending.
+    Defaults to relevance when `search` is set, else the event code. Events with no
+    value for a volume or move key come last in both directions. Ties break on event
+    code ascending.
     """
 
     sort_direction: Literal["ASC", "DESC"]

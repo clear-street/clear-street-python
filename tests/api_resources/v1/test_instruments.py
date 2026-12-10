@@ -197,6 +197,7 @@ class TestInstruments:
             include_markets=True,
             include_settled=True,
             market_ids="market_ids",
+            min_volume_24h="min_volume_24h",
             open_at={
                 "gt": "gt",
                 "gte": "gte",
@@ -243,8 +244,11 @@ class TestInstruments:
         instrument = client.v1.instruments.get_prediction_markets(
             event_code="event_code",
             market_ids="market_ids",
+            min_volume_24h="min_volume_24h",
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
+            sort_by="VOLUME",
+            sort_direction="ASC",
             statuses="statuses",
         )
         assert_matches_type(InstrumentGetPredictionMarketsResponse, instrument, path=["response"])
@@ -524,6 +528,7 @@ class TestAsyncInstruments:
             include_markets=True,
             include_settled=True,
             market_ids="market_ids",
+            min_volume_24h="min_volume_24h",
             open_at={
                 "gt": "gt",
                 "gte": "gte",
@@ -570,8 +575,11 @@ class TestAsyncInstruments:
         instrument = await async_client.v1.instruments.get_prediction_markets(
             event_code="event_code",
             market_ids="market_ids",
+            min_volume_24h="min_volume_24h",
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
+            sort_by="VOLUME",
+            sort_direction="ASC",
             statuses="statuses",
         )
         assert_matches_type(InstrumentGetPredictionMarketsResponse, instrument, path=["response"])
