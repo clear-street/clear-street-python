@@ -12,6 +12,16 @@ __all__ = ["PositionGetPositionsParams"]
 
 
 class PositionGetPositionsParams(TypedDict, total=False):
+    event_codes: SequenceNotStr[str]
+    """
+    > **Alpha** — this parameter is experimental and may change or be removed at any
+    > time.
+
+    Comma-separated event codes. Returns only event contract positions in these
+    events, or in the series in `series_codes`. Matched case-insensitively; unknown
+    codes match nothing.
+    """
+
     instrument_ids: SequenceNotStr[str]
     """Comma-separated instrument identifiers"""
 
@@ -29,6 +39,16 @@ class PositionGetPositionsParams(TypedDict, total=False):
     """Token for retrieving the next or previous page of results.
 
     Contains encoded pagination state; when provided, page_size is ignored.
+    """
+
+    series_codes: SequenceNotStr[str]
+    """
+    > **Alpha** — this parameter is experimental and may change or be removed at any
+    > time.
+
+    Comma-separated series codes. Returns only event contract positions in these
+    series, or in the events in `event_codes`. Matched case-insensitively; unknown
+    codes match nothing.
     """
 
     sort_by: Literal[

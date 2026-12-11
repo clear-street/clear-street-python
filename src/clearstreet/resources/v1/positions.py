@@ -262,10 +262,12 @@ class PositionsResource(SyncAPIResource):
         self,
         account_id: int,
         *,
+        event_codes: SequenceNotStr[str] | Omit = omit,
         instrument_ids: SequenceNotStr[str] | Omit = omit,
         instrument_type: Literal["COMMON_STOCK", "INDEX", "OPTION", "CASH", "EVENT_CONTRACT"] | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
+        series_codes: SequenceNotStr[str] | Omit = omit,
         sort_by: Literal[
             "SYMBOL",
             "INSTRUMENT_TYPE",
@@ -289,6 +291,13 @@ class PositionsResource(SyncAPIResource):
         Retrieves all positions for the specified trading account.
 
         Args:
+          event_codes: > **Alpha** — this parameter is experimental and may change or be removed at any
+              > time.
+
+              Comma-separated event codes. Returns only event contract positions in these
+              events, or in the series in `series_codes`. Matched case-insensitively; unknown
+              codes match nothing.
+
           instrument_ids: Comma-separated instrument identifiers
 
           instrument_type: Instrument type filter (e.g., COMMON_STOCK, OPTION)
@@ -299,6 +308,13 @@ class PositionsResource(SyncAPIResource):
 
           page_token: Token for retrieving the next or previous page of results. Contains encoded
               pagination state; when provided, page_size is ignored.
+
+          series_codes: > **Alpha** — this parameter is experimental and may change or be removed at any
+              > time.
+
+              Comma-separated series codes. Returns only event contract positions in these
+              series, or in the events in `event_codes`. Matched case-insensitively; unknown
+              codes match nothing.
 
           sort_by: Field to sort by
 
@@ -321,10 +337,12 @@ class PositionsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "event_codes": event_codes,
                         "instrument_ids": instrument_ids,
                         "instrument_type": instrument_type,
                         "page_size": page_size,
                         "page_token": page_token,
+                        "series_codes": series_codes,
                         "sort_by": sort_by,
                         "sort_direction": sort_direction,
                     },
@@ -597,10 +615,12 @@ class AsyncPositionsResource(AsyncAPIResource):
         self,
         account_id: int,
         *,
+        event_codes: SequenceNotStr[str] | Omit = omit,
         instrument_ids: SequenceNotStr[str] | Omit = omit,
         instrument_type: Literal["COMMON_STOCK", "INDEX", "OPTION", "CASH", "EVENT_CONTRACT"] | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
+        series_codes: SequenceNotStr[str] | Omit = omit,
         sort_by: Literal[
             "SYMBOL",
             "INSTRUMENT_TYPE",
@@ -624,6 +644,13 @@ class AsyncPositionsResource(AsyncAPIResource):
         Retrieves all positions for the specified trading account.
 
         Args:
+          event_codes: > **Alpha** — this parameter is experimental and may change or be removed at any
+              > time.
+
+              Comma-separated event codes. Returns only event contract positions in these
+              events, or in the series in `series_codes`. Matched case-insensitively; unknown
+              codes match nothing.
+
           instrument_ids: Comma-separated instrument identifiers
 
           instrument_type: Instrument type filter (e.g., COMMON_STOCK, OPTION)
@@ -634,6 +661,13 @@ class AsyncPositionsResource(AsyncAPIResource):
 
           page_token: Token for retrieving the next or previous page of results. Contains encoded
               pagination state; when provided, page_size is ignored.
+
+          series_codes: > **Alpha** — this parameter is experimental and may change or be removed at any
+              > time.
+
+              Comma-separated series codes. Returns only event contract positions in these
+              series, or in the events in `event_codes`. Matched case-insensitively; unknown
+              codes match nothing.
 
           sort_by: Field to sort by
 
@@ -656,10 +690,12 @@ class AsyncPositionsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "event_codes": event_codes,
                         "instrument_ids": instrument_ids,
                         "instrument_type": instrument_type,
                         "page_size": page_size,
                         "page_token": page_token,
+                        "series_codes": series_codes,
                         "sort_by": sort_by,
                         "sort_direction": sort_direction,
                     },

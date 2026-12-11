@@ -81,10 +81,28 @@ class Position(BaseModel):
     observed, it indicates that there is no available data.
     """
 
+    event_code: Optional[str] = None
+    """
+    > **Alpha** — this field is experimental and may change or be removed at any
+    > time.
+
+    Event code of an event contract position; absent for other instrument types.
+    When a null/undefined value is observed, it indicates it does not apply.
+    """
+
     instrument_price: Optional[str] = None
     """
     The current market price of the instrument When a null/undefined value is
     observed, it indicates that there is no available data.
+    """
+
+    series_code: Optional[str] = None
+    """
+    > **Alpha** — this field is experimental and may change or be removed at any
+    > time.
+
+    Series code of an event contract position; absent for other instrument types.
+    When a null/undefined value is observed, it indicates it does not apply.
     """
 
     underlying_instrument_id: Optional[str] = None
