@@ -191,6 +191,7 @@ from .locate_rate_result_list import LocateRateResultList as LocateRateResultLis
 from .new_order_request_param import NewOrderRequestParam as NewOrderRequestParam
 from .non_trade_activity_list import NonTradeActivityList as NonTradeActivityList
 from .order_get_orders_params import OrderGetOrdersParams as OrderGetOrdersParams
+from .prediction_event_status import PredictionEventStatus as PredictionEventStatus
 from .request_position_effect import RequestPositionEffect as RequestPositionEffect
 from .company_document_preview import CompanyDocumentPreview as CompanyDocumentPreview
 from .company_profile_resource import CompanyProfileResource as CompanyProfileResource

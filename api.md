@@ -222,6 +222,7 @@ from clearstreet.types.v1 import (
     OptionsContractList,
     PredictionCategories,
     PredictionEvent,
+    PredictionEventStatus,
     PredictionEvents,
     PredictionMarket,
     PredictionMarketOutcome,

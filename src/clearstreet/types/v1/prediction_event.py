@@ -1,8 +1,10 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import List, Optional
+from datetime import datetime
 
 from ..._models import BaseModel
+from .prediction_event_status import PredictionEventStatus
 from .prediction_market_summary import PredictionMarketSummary
 
 __all__ = ["PredictionEvent"]
@@ -17,10 +19,28 @@ class PredictionEvent(BaseModel):
     code: str
     """Event code."""
 
+    close_at: Optional[datetime] = None
+    """
+    Latest close time of the event's listable markets, the time `close_at.*` and
+    `sort_by=close_at` use. Absent when none has one.
+    """
+
     markets: Optional[List[PredictionMarketSummary]] = None
     """Every market of the event in any status, ordered by symbol.
 
     Present only when `include_markets` is `true`.
+    """
+
+    open_at: Optional[datetime] = None
+    """
+    Earliest open time of the event's listable markets, the time `open_at.*` and
+    `sort_by=open_at` use. Absent when none has one.
+    """
+
+    status: Optional[PredictionEventStatus] = None
+    """The lifecycle `statuses` keeps the event under, judged over all of its markets.
+
+    Absent when no value keeps it, such as for an event awaiting settlement.
     """
 
     title: Optional[str] = None

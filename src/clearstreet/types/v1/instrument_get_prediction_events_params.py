@@ -85,10 +85,11 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     statuses: str
     """
     Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open),
-    `UPCOMING` (every market opens in the future), `SETTLED` (every market is
-    settled). Keeps events matching any listed status, judged over all of an event's
-    markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as
-    `include_settled` does. Unrecognized values are ignored.
+    `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every
+    market is settled). Keeps events matching any listed status, judged over all of
+    an event's markets; an event's `status` is the value it matches. Listing
+    `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
+    does. Unrecognized values are ignored.
     """
 
 

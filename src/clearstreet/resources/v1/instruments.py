@@ -366,19 +366,21 @@ class InstrumentsResource(SyncAPIResource):
 
         `statuses` keeps events in any listed lifecycle state, judged over all of an
         event's markets, not only listable ones: `ACTIVE` events have an open market,
-        `UPCOMING` events have only markets that open in the future, and `SETTLED`
-        events have only settled markets. Events in none of those states, such as events
-        awaiting settlement, match no value. Unrecognized values are ignored; a list
-        with none recognized returns no events. Listing `UPCOMING` or `SETTLED` reads
-        every market, as `include_settled=true` does: `title`, `categories`, the open
-        and close times, and the other filters then count paused and settled markets
-        too.
+        `UPCOMING` events have only markets that open in the future and not only settled
+        ones, and `SETTLED` events have only settled markets. Each event's `status` is
+        the value that keeps it. Events in none of those states, such as events awaiting
+        settlement, match no value and have no `status`. Unrecognized values are
+        ignored; a list with none recognized returns no events. Listing `UPCOMING` or
+        `SETTLED` reads every market, as `include_settled=true` does: `title`,
+        `categories`, the open and close times, and the other filters then count paused
+        and settled markets too.
 
         Every listing has a 10 second limit and fails with `504` past it; narrow
         `search` or the filters and try again.
 
-        `open_at.*` and `close_at.*` bound an event's open and close time, which are the
-        earliest across its listable markets, and `sort_by` uses the same times.
+        An event's `open_at` is the earliest open time and its `close_at` the latest
+        close time across its listable markets. `open_at.*`, `close_at.*` and `sort_by`
+        use the same times.
 
         An event's `title` is the question of its first listable market by symbol, and
         its `categories` are those of its listable markets.
@@ -433,10 +435,11 @@ class InstrumentsResource(SyncAPIResource):
           sort_direction: Sort direction. Defaults to ascending. Ignored when sorting by relevance.
 
           statuses: Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open),
-              `UPCOMING` (every market opens in the future), `SETTLED` (every market is
-              settled). Keeps events matching any listed status, judged over all of an event's
-              markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as
-              `include_settled` does. Unrecognized values are ignored.
+              `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every
+              market is settled). Keeps events matching any listed status, judged over all of
+              an event's markets; an event's `status` is the value it matches. Listing
+              `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
+              does. Unrecognized values are ignored.
 
           extra_headers: Send extra headers
 
@@ -1047,19 +1050,21 @@ class AsyncInstrumentsResource(AsyncAPIResource):
 
         `statuses` keeps events in any listed lifecycle state, judged over all of an
         event's markets, not only listable ones: `ACTIVE` events have an open market,
-        `UPCOMING` events have only markets that open in the future, and `SETTLED`
-        events have only settled markets. Events in none of those states, such as events
-        awaiting settlement, match no value. Unrecognized values are ignored; a list
-        with none recognized returns no events. Listing `UPCOMING` or `SETTLED` reads
-        every market, as `include_settled=true` does: `title`, `categories`, the open
-        and close times, and the other filters then count paused and settled markets
-        too.
+        `UPCOMING` events have only markets that open in the future and not only settled
+        ones, and `SETTLED` events have only settled markets. Each event's `status` is
+        the value that keeps it. Events in none of those states, such as events awaiting
+        settlement, match no value and have no `status`. Unrecognized values are
+        ignored; a list with none recognized returns no events. Listing `UPCOMING` or
+        `SETTLED` reads every market, as `include_settled=true` does: `title`,
+        `categories`, the open and close times, and the other filters then count paused
+        and settled markets too.
 
         Every listing has a 10 second limit and fails with `504` past it; narrow
         `search` or the filters and try again.
 
-        `open_at.*` and `close_at.*` bound an event's open and close time, which are the
-        earliest across its listable markets, and `sort_by` uses the same times.
+        An event's `open_at` is the earliest open time and its `close_at` the latest
+        close time across its listable markets. `open_at.*`, `close_at.*` and `sort_by`
+        use the same times.
 
         An event's `title` is the question of its first listable market by symbol, and
         its `categories` are those of its listable markets.
@@ -1114,10 +1119,11 @@ class AsyncInstrumentsResource(AsyncAPIResource):
           sort_direction: Sort direction. Defaults to ascending. Ignored when sorting by relevance.
 
           statuses: Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open),
-              `UPCOMING` (every market opens in the future), `SETTLED` (every market is
-              settled). Keeps events matching any listed status, judged over all of an event's
-              markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as
-              `include_settled` does. Unrecognized values are ignored.
+              `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every
+              market is settled). Keeps events matching any listed status, judged over all of
+              an event's markets; an event's `status` is the value it matches. Listing
+              `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
+              does. Unrecognized values are ignored.
 
           extra_headers: Send extra headers
 
