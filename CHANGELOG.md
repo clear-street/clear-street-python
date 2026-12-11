@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.1](https://github.com/clear-street/clear-street-python/compare/v0.15.0...v0.15.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **api:** codegen update ([0cd6bbf](https://github.com/clear-street/clear-street-python/commit/0cd6bbf9c64748b094525efc62beae80f606e54b))
+
 ## [0.15.0](https://github.com/clear-street/clear-street-python/compare/v0.14.0...v0.15.0) (2026-12-11)
 
 
