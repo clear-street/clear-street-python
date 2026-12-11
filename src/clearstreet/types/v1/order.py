@@ -95,7 +95,11 @@ class Order(BaseModel):
     """Timestamp of the most recent update (UTC)"""
 
     venue: str
-    """MIC code of the venue where the order is routed"""
+    """
+    Where the order is routed: the `destination` MIC for a `DMA` order, or `ALGO`
+    for any other strategy, including the default `SOR`, where Clear Street chooses
+    the venue. Each execution's `venue` reports where that fill took place.
+    """
 
     average_fill_price: Optional[str] = None
     """Average fill price across all executions.
