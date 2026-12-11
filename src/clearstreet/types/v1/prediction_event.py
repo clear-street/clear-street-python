@@ -19,10 +19,26 @@ class PredictionEvent(BaseModel):
     code: str
     """Event code."""
 
+    tags: List[str]
+    """Tags of the event's series, as the venue spells them.
+
+    They are finer-grained than `categories`. Empty when the series has none.
+    """
+
     close_at: Optional[datetime] = None
     """
     Latest close time of the event's listable markets, the time `close_at.*` and
     `sort_by=close_at` use. Absent when none has one.
+    """
+
+    league: Optional[str] = None
+    """The league the event is part of. Absent when the event has none."""
+
+    market_type: Optional[str] = None
+    """The event's market type, such as `Game` or `Future`.
+
+    It can be the singular of the `market_types` value that matched it: `Game` for
+    `Games`. Absent when the event has none.
     """
 
     markets: Optional[List[PredictionMarketSummary]] = None

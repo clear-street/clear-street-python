@@ -196,7 +196,9 @@ class TestInstruments:
             },
             include_markets=True,
             include_settled=True,
+            leagues="leagues",
             market_ids="market_ids",
+            market_types="market_types",
             min_volume_24h="min_volume_24h",
             open_at={
                 "gt": "gt",
@@ -211,6 +213,7 @@ class TestInstruments:
             sort_by="OPEN_AT",
             sort_direction="ASC",
             statuses="statuses",
+            tags="tags",
         )
         assert_matches_type(InstrumentGetPredictionEventsResponse, instrument, path=["response"])
 
@@ -527,7 +530,9 @@ class TestAsyncInstruments:
             },
             include_markets=True,
             include_settled=True,
+            leagues="leagues",
             market_ids="market_ids",
+            market_types="market_types",
             min_volume_24h="min_volume_24h",
             open_at={
                 "gt": "gt",
@@ -542,6 +547,7 @@ class TestAsyncInstruments:
             sort_by="OPEN_AT",
             sort_direction="ASC",
             statuses="statuses",
+            tags="tags",
         )
         assert_matches_type(InstrumentGetPredictionEventsResponse, instrument, path=["response"])
 

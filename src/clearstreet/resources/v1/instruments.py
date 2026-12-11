@@ -323,7 +323,9 @@ class InstrumentsResource(SyncAPIResource):
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
+        leagues: str | Omit = omit,
         market_ids: str | Omit = omit,
+        market_types: str | Omit = omit,
         min_volume_24h: str | Omit = omit,
         open_at: instrument_get_prediction_events_params.OpenAt | Omit = omit,
         page_size: int | Omit = omit,
@@ -333,6 +335,7 @@ class InstrumentsResource(SyncAPIResource):
         sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
+        tags: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -351,6 +354,11 @@ class InstrumentsResource(SyncAPIResource):
         Events are ordered by code unless `sort_by` names another key or `search` is
         set; ties break on code ascending. `series_codes` and `categories` keep events
         of those series or with a listable market in those categories, ignoring case.
+        `tags` keeps events with any listed tag, ignoring case. `leagues` keeps events
+        of any listed league, and `market_types` keeps events with any listed market
+        type, both ignoring case. A market type that ends in `s` also matches without
+        it, so `Games` matches the market type `Game`. An event without a league or a
+        market type matches no value.
 
         `search` keeps events whose code, series code, or a market's question or title
         contains every word of the text. Words match by prefix and English stem,
@@ -383,7 +391,10 @@ class InstrumentsResource(SyncAPIResource):
         use the same times.
 
         An event's `title` is the question of its first listable market by symbol, and
-        its `categories` are those of its listable markets.
+        its `categories` are those of its listable markets. Its `tags` are those of its
+        series, so every event of a series has the same tags. Its `league` and its
+        `market_type`, such as `Game` or `Future`, are set per event, so two events of
+        one series can differ.
 
         With `include_markets=true`, each event carries `markets`: a summary of every
         market of the event, ordered by symbol, in any status. This includes paused
@@ -405,9 +416,15 @@ class InstrumentsResource(SyncAPIResource):
               Every market then counts as listable for the other filters, `title`,
               `categories`, and the open and close times. Default false.
 
+          leagues: Comma-separated leagues. Keeps events of any of them, ignoring case.
+
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
               markets, in any status; the other filters still apply. Ids that match no market
               are reported: `207`, or `404` when none match.
+
+          market_types: Comma-separated market types, such as `Games` or `Futures`. Keeps events with
+              any of them, ignoring case. A value that ends in `s` also matches without it:
+              `Games` matches the market type `Game`.
 
           min_volume_24h: Keeps events whose markets in the listing traded at least this many contracts in
               the last 24 hours, summed. Events with no stored volume are dropped. Must not be
@@ -441,6 +458,8 @@ class InstrumentsResource(SyncAPIResource):
               `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
               does. Unrecognized values are ignored.
 
+          tags: Comma-separated tags. Keeps events with any of them, ignoring case.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -462,7 +481,9 @@ class InstrumentsResource(SyncAPIResource):
                         "close_at": close_at,
                         "include_markets": include_markets,
                         "include_settled": include_settled,
+                        "leagues": leagues,
                         "market_ids": market_ids,
+                        "market_types": market_types,
                         "min_volume_24h": min_volume_24h,
                         "open_at": open_at,
                         "page_size": page_size,
@@ -472,6 +493,7 @@ class InstrumentsResource(SyncAPIResource):
                         "sort_by": sort_by,
                         "sort_direction": sort_direction,
                         "statuses": statuses,
+                        "tags": tags,
                     },
                     instrument_get_prediction_events_params.InstrumentGetPredictionEventsParams,
                 ),
@@ -1007,7 +1029,9 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
+        leagues: str | Omit = omit,
         market_ids: str | Omit = omit,
+        market_types: str | Omit = omit,
         min_volume_24h: str | Omit = omit,
         open_at: instrument_get_prediction_events_params.OpenAt | Omit = omit,
         page_size: int | Omit = omit,
@@ -1017,6 +1041,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
+        tags: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1035,6 +1060,11 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         Events are ordered by code unless `sort_by` names another key or `search` is
         set; ties break on code ascending. `series_codes` and `categories` keep events
         of those series or with a listable market in those categories, ignoring case.
+        `tags` keeps events with any listed tag, ignoring case. `leagues` keeps events
+        of any listed league, and `market_types` keeps events with any listed market
+        type, both ignoring case. A market type that ends in `s` also matches without
+        it, so `Games` matches the market type `Game`. An event without a league or a
+        market type matches no value.
 
         `search` keeps events whose code, series code, or a market's question or title
         contains every word of the text. Words match by prefix and English stem,
@@ -1067,7 +1097,10 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         use the same times.
 
         An event's `title` is the question of its first listable market by symbol, and
-        its `categories` are those of its listable markets.
+        its `categories` are those of its listable markets. Its `tags` are those of its
+        series, so every event of a series has the same tags. Its `league` and its
+        `market_type`, such as `Game` or `Future`, are set per event, so two events of
+        one series can differ.
 
         With `include_markets=true`, each event carries `markets`: a summary of every
         market of the event, ordered by symbol, in any status. This includes paused
@@ -1089,9 +1122,15 @@ class AsyncInstrumentsResource(AsyncAPIResource):
               Every market then counts as listable for the other filters, `title`,
               `categories`, and the open and close times. Default false.
 
+          leagues: Comma-separated leagues. Keeps events of any of them, ignoring case.
+
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
               markets, in any status; the other filters still apply. Ids that match no market
               are reported: `207`, or `404` when none match.
+
+          market_types: Comma-separated market types, such as `Games` or `Futures`. Keeps events with
+              any of them, ignoring case. A value that ends in `s` also matches without it:
+              `Games` matches the market type `Game`.
 
           min_volume_24h: Keeps events whose markets in the listing traded at least this many contracts in
               the last 24 hours, summed. Events with no stored volume are dropped. Must not be
@@ -1125,6 +1164,8 @@ class AsyncInstrumentsResource(AsyncAPIResource):
               `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
               does. Unrecognized values are ignored.
 
+          tags: Comma-separated tags. Keeps events with any of them, ignoring case.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1146,7 +1187,9 @@ class AsyncInstrumentsResource(AsyncAPIResource):
                         "close_at": close_at,
                         "include_markets": include_markets,
                         "include_settled": include_settled,
+                        "leagues": leagues,
                         "market_ids": market_ids,
+                        "market_types": market_types,
                         "min_volume_24h": min_volume_24h,
                         "open_at": open_at,
                         "page_size": page_size,
@@ -1156,6 +1199,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
                         "sort_by": sort_by,
                         "sort_direction": sort_direction,
                         "statuses": statuses,
+                        "tags": tags,
                     },
                     instrument_get_prediction_events_params.InstrumentGetPredictionEventsParams,
                 ),

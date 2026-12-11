@@ -30,11 +30,21 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     `categories`, and the open and close times. Default false.
     """
 
+    leagues: str
+    """Comma-separated leagues. Keeps events of any of them, ignoring case."""
+
     market_ids: str
     """Comma-separated market ids (UUID) or tickers, 1-100.
 
     Keeps events of those markets, in any status; the other filters still apply. Ids
     that match no market are reported: `207`, or `404` when none match.
+    """
+
+    market_types: str
+    """Comma-separated market types, such as `Games` or `Futures`.
+
+    Keeps events with any of them, ignoring case. A value that ends in `s` also
+    matches without it: `Games` matches the market type `Game`.
     """
 
     min_volume_24h: str
@@ -91,6 +101,9 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
     does. Unrecognized values are ignored.
     """
+
+    tags: str
+    """Comma-separated tags. Keeps events with any of them, ignoring case."""
 
 
 class CloseAt(TypedDict, total=False):
