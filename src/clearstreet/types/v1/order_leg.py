@@ -34,6 +34,13 @@ class OrderLeg(BaseModel):
     value is observed, it indicates it does not apply.
     """
 
+    instrument_name: Optional[str] = None
+    """Full name of this leg's instrument.
+
+    `null` for option legs or when unavailable. When a null/undefined value is
+    observed, it indicates it does not apply.
+    """
+
     instrument_type: Optional[SecurityType] = None
     """Type of security for this leg.
 

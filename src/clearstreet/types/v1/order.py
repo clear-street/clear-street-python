@@ -152,6 +152,14 @@ class Order(BaseModel):
     it does not apply.
     """
 
+    instrument_name: Optional[str] = None
+    """Full name of the instrument.
+
+    `null` for options, for a multileg strategy whose legs are reported individually
+    in `legs[]`, or when the name is unavailable. When a null/undefined value is
+    observed, it indicates it does not apply.
+    """
+
     instrument_type: Optional[SecurityType] = None
     """Type of security.
 
