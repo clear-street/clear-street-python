@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.16.0](https://github.com/clear-street/clear-street-python/compare/v0.15.0...v0.16.0) (2026-12-14)
+
+
+### Features
+
+* **api:** api update ([f94c2f9](https://github.com/clear-street/clear-street-python/commit/f94c2f90f23f22ed748bf6281552a78de3f7e05c))
+* **api:** api update ([9e80d11](https://github.com/clear-street/clear-street-python/commit/9e80d11e77ae5c8644fb218eaa137ea177ba738e))
+* **api:** api update ([38930c7](https://github.com/clear-street/clear-street-python/commit/38930c7b5842f47da9bd8e6e7d7215b9f82d463d))
+* **api:** api update ([a7a7f74](https://github.com/clear-street/clear-street-python/commit/a7a7f74d6dcaf45391d7b366045ec67e73da78ba))
+
+
+### Bug Fixes
+
+* **api:** codegen update ([0cd6bbf](https://github.com/clear-street/clear-street-python/commit/0cd6bbf9c64748b094525efc62beae80f606e54b))
+
 ## [0.15.0](https://github.com/clear-street/clear-street-python/compare/v0.14.0...v0.15.0) (2026-12-11)
 
 
