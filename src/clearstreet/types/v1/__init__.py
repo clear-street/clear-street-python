@@ -45,7 +45,9 @@ from .locate_rate import LocateRate as LocateRate
 from .margin_type import MarginType as MarginType
 from .market_type import MarketType as MarketType
 from .modifier_op import ModifierOp as ModifierOp
+from .payout_type import PayoutType as PayoutType
 from .report_time import ReportTime as ReportTime
+from .strike_type import StrikeType as StrikeType
 from .account_list import AccountList as AccountList
 from .account_type import AccountType as AccountType
 from .chart_series import ChartSeries as ChartSeries

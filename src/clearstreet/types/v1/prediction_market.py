@@ -4,6 +4,8 @@ from typing import List, Optional
 from datetime import datetime
 
 from ..._models import BaseModel
+from .payout_type import PayoutType
+from .strike_type import StrikeType
 from .prediction_market_status import PredictionMarketStatus
 from .prediction_market_outcome import PredictionMarketOutcome
 
@@ -43,6 +45,14 @@ class PredictionMarket(BaseModel):
     symbol: str
     """Market ticker."""
 
+    cap_strike: Optional[str] = None
+    """Highest settlement value that resolves YES, for range markets.
+
+    Absent when the market has none or no value is stored. Present once the market
+    has been read while open (about every 2 minutes) and for a while after it
+    closes; absent otherwise.
+    """
+
     close_at: Optional[datetime] = None
     """When trading is scheduled to close."""
 
@@ -54,6 +64,14 @@ class PredictionMarket(BaseModel):
 
     expected_settlement_at: Optional[datetime] = None
     """When settlement is expected after the market closes."""
+
+    floor_strike: Optional[str] = None
+    """Lowest settlement value that resolves YES, for threshold and range markets.
+
+    Absent when the market has none or no value is stored. Present once the market
+    has been read while open (about every 2 minutes) and for a while after it
+    closes; absent otherwise.
+    """
 
     full_title: Optional[str] = None
     """Full title of the market, event and market together."""
@@ -72,6 +90,13 @@ class PredictionMarket(BaseModel):
 
     Set only when `status` is `SETTLED` and the market resolved `YES` or `NO`.
     Absent otherwise, including for voided and scalar markets.
+    """
+
+    payout_type: Optional[PayoutType] = None
+    """
+    How the market pays out: `binary` pays $1 or $0 per contract, `scalar` pays a
+    value in between. Present once the market has been read while open (about every
+    2 minutes) and for a while after it closes; absent otherwise.
     """
 
     predicate: Optional[str] = None
@@ -96,9 +121,16 @@ class PredictionMarket(BaseModel):
     """
 
     stats_updated_at: Optional[datetime] = None
-    """When the volume and price values were last refreshed.
+    """When the volume, price and strike values were last refreshed.
 
     Absent when the market has no stored values.
+    """
+
+    strike_type: Optional[StrikeType] = None
+    """
+    How to read `floor_strike` and `cap_strike`. Present once the market has been
+    read while open (about every 2 minutes) and for a while after it closes; absent
+    otherwise.
     """
 
     title: Optional[str] = None
