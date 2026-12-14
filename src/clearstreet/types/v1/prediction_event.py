@@ -44,6 +44,12 @@ class PredictionEvent(BaseModel):
     the venue gives none.
     """
 
+    featured_image_url: Optional[str] = None
+    """Featured image of the event. Absent when Kalshi has none."""
+
+    image_url: Optional[str] = None
+    """Image of the series the event belongs to. Absent when Kalshi has none."""
+
     league: Optional[str] = None
     """The league the event is part of. Absent when the event has none."""
 

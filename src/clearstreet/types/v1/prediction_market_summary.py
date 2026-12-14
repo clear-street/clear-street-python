@@ -45,6 +45,12 @@ class PredictionMarketSummary(BaseModel):
     close_at: Optional[datetime] = None
     """When trading is scheduled to close."""
 
+    color_code: Optional[str] = None
+    """Color of the market for charts and labels, passed through as Kalshi sends it.
+
+    Absent when Kalshi has none.
+    """
+
     floor_strike: Optional[str] = None
     """Lowest settlement value that resolves YES, for threshold and range markets.
 
@@ -52,6 +58,9 @@ class PredictionMarketSummary(BaseModel):
     has been read while open (about every 2 minutes) and for a while after it
     closes; absent otherwise.
     """
+
+    image_url: Optional[str] = None
+    """Image of the market. Absent when Kalshi has none."""
 
     last_price: Optional[str] = None
     """Last traded price of the YES side, in dollars per contract.

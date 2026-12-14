@@ -403,6 +403,10 @@ class InstrumentsResource(SyncAPIResource):
         `market_type`, such as `Game` or `Future`, are set per event, so two events of
         one series can differ.
 
+        An event's `image_url` is the image of its series and its `featured_image_url`
+        the event's own featured image. Each is absent when Kalshi has none, as are a
+        market summary's `image_url` and `color_code`.
+
         With `include_markets=true`, each event carries `markets`: a summary of every
         market of the event, ordered by symbol, in any status. This includes paused
         markets of a listed event and settled markets. Pages carry no totals: follow
@@ -545,6 +549,9 @@ class InstrumentsResource(SyncAPIResource):
         combines with `market_ids`. Each market carries its stored `volume`,
         `volume_24h`, `last_price` and `previous_price` when known.
 
+        Each market carries its `image_url` and `color_code`, each absent when Kalshi
+        has none. `color_code` is passed through as Kalshi sends it.
+
         Without `market_ids`, pages carry no totals: follow `next_page_token` until it
         is absent. `market_ids` lookups are not paginated and ignore page parameters.
 
@@ -634,9 +641,11 @@ class InstrumentsResource(SyncAPIResource):
         > **Alpha** — this endpoint is experimental and may change or be removed at any
         > time.
 
-        Lists the distinct series codes of prediction markets that can currently be
-        listed: markets that are initialized or active and have not yet closed. Series
-        are ordered by code.
+        Lists the distinct series of prediction markets that can currently be listed:
+        markets that are initialized or active and have not yet closed. Series are
+        ordered by code.
+
+        Each series carries its `image_url`, absent when Kalshi has none.
 
         `categories` keeps series with a market in any listed category, ignoring case.
         Pages carry no totals: follow `next_page_token` until it is absent.
@@ -1117,6 +1126,10 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         `market_type`, such as `Game` or `Future`, are set per event, so two events of
         one series can differ.
 
+        An event's `image_url` is the image of its series and its `featured_image_url`
+        the event's own featured image. Each is absent when Kalshi has none, as are a
+        market summary's `image_url` and `color_code`.
+
         With `include_markets=true`, each event carries `markets`: a summary of every
         market of the event, ordered by symbol, in any status. This includes paused
         markets of a listed event and settled markets. Pages carry no totals: follow
@@ -1259,6 +1272,9 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         combines with `market_ids`. Each market carries its stored `volume`,
         `volume_24h`, `last_price` and `previous_price` when known.
 
+        Each market carries its `image_url` and `color_code`, each absent when Kalshi
+        has none. `color_code` is passed through as Kalshi sends it.
+
         Without `market_ids`, pages carry no totals: follow `next_page_token` until it
         is absent. `market_ids` lookups are not paginated and ignore page parameters.
 
@@ -1348,9 +1364,11 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         > **Alpha** — this endpoint is experimental and may change or be removed at any
         > time.
 
-        Lists the distinct series codes of prediction markets that can currently be
-        listed: markets that are initialized or active and have not yet closed. Series
-        are ordered by code.
+        Lists the distinct series of prediction markets that can currently be listed:
+        markets that are initialized or active and have not yet closed. Series are
+        ordered by code.
+
+        Each series carries its `image_url`, absent when Kalshi has none.
 
         `categories` keeps series with a market in any listed category, ignoring case.
         Pages carry no totals: follow `next_page_token` until it is absent.

@@ -56,6 +56,12 @@ class PredictionMarket(BaseModel):
     close_at: Optional[datetime] = None
     """When trading is scheduled to close."""
 
+    color_code: Optional[str] = None
+    """Color of the market for charts and labels, passed through as Kalshi sends it.
+
+    Absent when Kalshi has none.
+    """
+
     contract_terms_url: Optional[str] = None
     """Link to the contract terms document."""
 
@@ -75,6 +81,9 @@ class PredictionMarket(BaseModel):
 
     full_title: Optional[str] = None
     """Full title of the market, event and market together."""
+
+    image_url: Optional[str] = None
+    """Image of the market. Absent when Kalshi has none."""
 
     last_price: Optional[str] = None
     """Last traded price of the YES side, in dollars per contract.
