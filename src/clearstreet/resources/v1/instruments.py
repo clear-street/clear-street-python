@@ -321,6 +321,7 @@ class InstrumentsResource(SyncAPIResource):
         *,
         categories: str | Omit = omit,
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
+        event_at: instrument_get_prediction_events_params.EventAt | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
         leagues: str | Omit = omit,
@@ -332,7 +333,7 @@ class InstrumentsResource(SyncAPIResource):
         page_token: Union[str, Base64FileInput] | Omit = omit,
         search: str | Omit = omit,
         series_codes: str | Omit = omit,
-        sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
+        sort_by: Literal["OPEN_AT", "CLOSE_AT", "EVENT_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
         tags: str | Omit = omit,
@@ -389,6 +390,12 @@ class InstrumentsResource(SyncAPIResource):
         An event's `open_at` is the earliest open time and its `close_at` the latest
         close time across its listable markets. `open_at.*`, `close_at.*` and `sort_by`
         use the same times.
+
+        An event's `event_at` is the date the event happens, and `event_period` the span
+        it covers, such as `week`. `event_at` is not `close_at`: markets can stop
+        trading before or after the event takes place. `event_at.*` bounds it and
+        `sort_by=event_at` orders by it. Events without a date sort last in both
+        directions and match no bound.
 
         An event's `title` is the question of its first listable market by symbol, and
         its `categories` are those of its listable markets. Its `tags` are those of its
@@ -479,6 +486,7 @@ class InstrumentsResource(SyncAPIResource):
                     {
                         "categories": categories,
                         "close_at": close_at,
+                        "event_at": event_at,
                         "include_markets": include_markets,
                         "include_settled": include_settled,
                         "leagues": leagues,
@@ -1027,6 +1035,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         *,
         categories: str | Omit = omit,
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
+        event_at: instrument_get_prediction_events_params.EventAt | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
         leagues: str | Omit = omit,
@@ -1038,7 +1047,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         page_token: Union[str, Base64FileInput] | Omit = omit,
         search: str | Omit = omit,
         series_codes: str | Omit = omit,
-        sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
+        sort_by: Literal["OPEN_AT", "CLOSE_AT", "EVENT_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
         statuses: str | Omit = omit,
         tags: str | Omit = omit,
@@ -1095,6 +1104,12 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         An event's `open_at` is the earliest open time and its `close_at` the latest
         close time across its listable markets. `open_at.*`, `close_at.*` and `sort_by`
         use the same times.
+
+        An event's `event_at` is the date the event happens, and `event_period` the span
+        it covers, such as `week`. `event_at` is not `close_at`: markets can stop
+        trading before or after the event takes place. `event_at.*` bounds it and
+        `sort_by=event_at` orders by it. Events without a date sort last in both
+        directions and match no bound.
 
         An event's `title` is the question of its first listable market by symbol, and
         its `categories` are those of its listable markets. Its `tags` are those of its
@@ -1185,6 +1200,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
                     {
                         "categories": categories,
                         "close_at": close_at,
+                        "event_at": event_at,
                         "include_markets": include_markets,
                         "include_settled": include_settled,
                         "leagues": leagues,

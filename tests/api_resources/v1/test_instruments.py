@@ -194,6 +194,12 @@ class TestInstruments:
                 "lt": "lt",
                 "lte": "lte",
             },
+            event_at={
+                "gt": "gt",
+                "gte": "gte",
+                "lt": "lt",
+                "lte": "lte",
+            },
             include_markets=True,
             include_settled=True,
             leagues="leagues",
@@ -523,6 +529,12 @@ class TestAsyncInstruments:
         instrument = await async_client.v1.instruments.get_prediction_events(
             categories="categories",
             close_at={
+                "gt": "gt",
+                "gte": "gte",
+                "lt": "lt",
+                "lte": "lte",
+            },
+            event_at={
                 "gt": "gt",
                 "gte": "gte",
                 "lt": "lt",

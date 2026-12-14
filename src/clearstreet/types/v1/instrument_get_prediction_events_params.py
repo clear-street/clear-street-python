@@ -8,7 +8,7 @@ from typing_extensions import Literal, Annotated, TypedDict
 from ..._types import Base64FileInput
 from ..._utils import PropertyInfo
 
-__all__ = ["InstrumentGetPredictionEventsParams", "CloseAt", "OpenAt"]
+__all__ = ["InstrumentGetPredictionEventsParams", "CloseAt", "EventAt", "OpenAt"]
 
 
 class InstrumentGetPredictionEventsParams(TypedDict, total=False):
@@ -19,6 +19,8 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     """
 
     close_at: CloseAt
+
+    event_at: EventAt
 
     include_markets: bool
     """Embed a summary of every market of each event, in any status. Default false."""
@@ -81,7 +83,7 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     series_codes: str
     """Comma-separated series codes. Keeps events of those series, ignoring case."""
 
-    sort_by: Literal["OPEN_AT", "CLOSE_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"]
+    sort_by: Literal["OPEN_AT", "CLOSE_AT", "EVENT_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"]
     """Sort key.
 
     Defaults to relevance when `search` is set, else the event code. Events with no
@@ -137,6 +139,46 @@ class CloseAt(TypedDict, total=False):
 
     lte: str
     """Return only rows where `close_at` is on or before the given value.
+
+    A bare `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches
+    through the end of that day. See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+    the resulting range is inverted.
+    """
+
+
+class EventAt(TypedDict, total=False):
+    gt: str
+    """Return only rows where `event_at` is strictly after the given value.
+
+    A bare `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches
+    from the start of the following day. See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+    the resulting range is inverted.
+    """
+
+    gte: str
+    """Return only rows where `event_at` is on or after the given value.
+
+    A bare `YYYY-MM-DD` date expands to the start of that day (UTC). See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+    the resulting range is inverted.
+    """
+
+    lt: str
+    """Return only rows where `event_at` is strictly before the given value.
+
+    A bare `YYYY-MM-DD` date expands to the start of that day (UTC). See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+    the resulting range is inverted.
+    """
+
+    lte: str
+    """Return only rows where `event_at` is on or before the given value.
 
     A bare `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches
     through the end of that day. See

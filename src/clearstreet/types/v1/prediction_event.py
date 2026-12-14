@@ -31,6 +31,19 @@ class PredictionEvent(BaseModel):
     `sort_by=close_at` use. Absent when none has one.
     """
 
+    event_at: Optional[datetime] = None
+    """The date the event happens, the time `event_at.*` and `sort_by=event_at` use.
+
+    It is not `close_at`: a market can stop trading before or after the day its
+    event takes place. Absent when the venue gives no date.
+    """
+
+    event_period: Optional[str] = None
+    """
+    The span the event covers, such as `week`, as the venue reports it. Absent when
+    the venue gives none.
+    """
+
     league: Optional[str] = None
     """The league the event is part of. Absent when the event has none."""
 
