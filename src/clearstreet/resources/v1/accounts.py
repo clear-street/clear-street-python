@@ -212,6 +212,7 @@ class AccountsResource(SyncAPIResource):
                 "CORPORATE_ACTION",
                 "TAX_WITHHOLDING",
                 "ADJUSTMENT",
+                "REWARDS",
                 "OTHER",
             ]
         ]
@@ -534,6 +535,7 @@ class AsyncAccountsResource(AsyncAPIResource):
                 "CORPORATE_ACTION",
                 "TAX_WITHHOLDING",
                 "ADJUSTMENT",
+                "REWARDS",
                 "OTHER",
             ]
         ]

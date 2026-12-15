@@ -24,6 +24,7 @@ class AccountGetNonTradeActivitiesParams(TypedDict, total=False):
             "CORPORATE_ACTION",
             "TAX_WITHHOLDING",
             "ADJUSTMENT",
+            "REWARDS",
             "OTHER",
         ]
     ]
