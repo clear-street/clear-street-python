@@ -320,25 +320,25 @@ class InstrumentsResource(SyncAPIResource):
     def get_prediction_events(
         self,
         *,
-        categories: str | Omit = omit,
+        categories: SequenceNotStr[str] | Omit = omit,
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
         event_at: instrument_get_prediction_events_params.EventAt | Omit = omit,
         frequencies: List[PredictionSeriesFrequency] | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
-        leagues: str | Omit = omit,
-        market_ids: str | Omit = omit,
-        market_types: str | Omit = omit,
+        leagues: SequenceNotStr[str] | Omit = omit,
+        market_ids: SequenceNotStr[str] | Omit = omit,
+        market_types: SequenceNotStr[str] | Omit = omit,
         min_volume_24h: str | Omit = omit,
         open_at: instrument_get_prediction_events_params.OpenAt | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         search: str | Omit = omit,
-        series_codes: str | Omit = omit,
+        series_codes: SequenceNotStr[str] | Omit = omit,
         sort_by: Literal["OPEN_AT", "CLOSE_AT", "EVENT_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
-        statuses: str | Omit = omit,
-        tags: str | Omit = omit,
+        statuses: List[Literal["ACTIVE", "UPCOMING", "SETTLED"]] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -421,7 +421,7 @@ class InstrumentsResource(SyncAPIResource):
 
         Args:
           categories: Comma-separated categories. Keeps events with a listable market in any of them,
-              ignoring case.
+              ignoring case. An empty value is the same as omitting it.
 
           frequencies: > **Alpha** — this parameter is experimental and may change or be removed at any
               > time.
@@ -437,15 +437,17 @@ class InstrumentsResource(SyncAPIResource):
               Every market then counts as listable for the other filters, `title`,
               `categories`, and the open and close times. Default false.
 
-          leagues: Comma-separated leagues. Keeps events of any of them, ignoring case.
+          leagues: Comma-separated leagues. Keeps events of any of them, ignoring case. An empty
+              value is the same as omitting it.
 
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
               markets, in any status; the other filters still apply. Ids that match no market
-              are reported: `207`, or `404` when none match.
+              are reported: `207`, or `404` when none match. An empty value returns `400`.
 
           market_types: Comma-separated market types, such as `Games` or `Futures`. Keeps events with
               any of them, ignoring case. A value that ends in `s` also matches without it:
-              `Games` matches the market type `Game`.
+              `Games` matches the market type `Game`. An empty value is the same as omitting
+              it.
 
           min_volume_24h: Keeps events whose markets in the listing traded at least this many contracts in
               the last 24 hours, summed. Events with no stored volume are dropped. Must not be
@@ -464,7 +466,8 @@ class InstrumentsResource(SyncAPIResource):
               that matches nothing is replaced by up to three close spellings. Without
               `sort_by`, orders by relevance, closest spellings first.
 
-          series_codes: Comma-separated series codes. Keeps events of those series, ignoring case.
+          series_codes: Comma-separated series codes. Keeps events of those series, ignoring case. An
+              empty value is the same as omitting it.
 
           sort_by: Sort key. Defaults to relevance when `search` is set, else the event code.
               Events with no value for a volume or move key come last in both directions. Ties
@@ -477,9 +480,11 @@ class InstrumentsResource(SyncAPIResource):
               market is settled). Keeps events matching any listed status, judged over all of
               an event's markets; an event's `status` is the value it matches. Listing
               `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
-              does. Unrecognized values are ignored.
+              does. Unrecognized values are ignored. An empty value is the same as omitting
+              it.
 
-          tags: Comma-separated tags. Keeps events with any of them, ignoring case.
+          tags: Comma-separated tags. Keeps events with any of them, ignoring case. An empty
+              value is the same as omitting it.
 
           extra_headers: Send extra headers
 
@@ -528,13 +533,13 @@ class InstrumentsResource(SyncAPIResource):
         self,
         *,
         event_code: str | Omit = omit,
-        market_ids: str | Omit = omit,
+        market_ids: SequenceNotStr[str] | Omit = omit,
         min_volume_24h: str | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         sort_by: Literal["VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
-        statuses: str | Omit = omit,
+        statuses: List[Literal["OPEN", "UNOPENED", "PAUSED", "CLOSED", "SETTLED"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -580,7 +585,7 @@ class InstrumentsResource(SyncAPIResource):
 
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually
               exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction`
-              or `min_volume_24h`.
+              or `min_volume_24h`. An empty value returns `400`.
 
           min_volume_24h: Keeps markets traded at least this many contracts in the last 24 hours. Markets
               with no stored volume are dropped. Must not be negative.
@@ -601,7 +606,8 @@ class InstrumentsResource(SyncAPIResource):
           statuses: Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
               `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
               status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
-              accepted. Unrecognized values are ignored.
+              accepted. Unrecognized values are ignored. An empty value is the same as
+              omitting it.
 
           extra_headers: Send extra headers
 
@@ -638,7 +644,7 @@ class InstrumentsResource(SyncAPIResource):
     def get_prediction_series(
         self,
         *,
-        categories: str | Omit = omit,
+        categories: SequenceNotStr[str] | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -663,7 +669,7 @@ class InstrumentsResource(SyncAPIResource):
 
         Args:
           categories: Comma-separated categories. Keeps series with a market in any of them, ignoring
-              case.
+              case. An empty value is the same as omitting it.
 
           page_size: The number of items to return per page. Only used when page_token is not
               provided. A value of 0 is rejected; a value above the maximum is treated as the
@@ -1053,25 +1059,25 @@ class AsyncInstrumentsResource(AsyncAPIResource):
     async def get_prediction_events(
         self,
         *,
-        categories: str | Omit = omit,
+        categories: SequenceNotStr[str] | Omit = omit,
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
         event_at: instrument_get_prediction_events_params.EventAt | Omit = omit,
         frequencies: List[PredictionSeriesFrequency] | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
-        leagues: str | Omit = omit,
-        market_ids: str | Omit = omit,
-        market_types: str | Omit = omit,
+        leagues: SequenceNotStr[str] | Omit = omit,
+        market_ids: SequenceNotStr[str] | Omit = omit,
+        market_types: SequenceNotStr[str] | Omit = omit,
         min_volume_24h: str | Omit = omit,
         open_at: instrument_get_prediction_events_params.OpenAt | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         search: str | Omit = omit,
-        series_codes: str | Omit = omit,
+        series_codes: SequenceNotStr[str] | Omit = omit,
         sort_by: Literal["OPEN_AT", "CLOSE_AT", "EVENT_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
-        statuses: str | Omit = omit,
-        tags: str | Omit = omit,
+        statuses: List[Literal["ACTIVE", "UPCOMING", "SETTLED"]] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1154,7 +1160,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
 
         Args:
           categories: Comma-separated categories. Keeps events with a listable market in any of them,
-              ignoring case.
+              ignoring case. An empty value is the same as omitting it.
 
           frequencies: > **Alpha** — this parameter is experimental and may change or be removed at any
               > time.
@@ -1170,15 +1176,17 @@ class AsyncInstrumentsResource(AsyncAPIResource):
               Every market then counts as listable for the other filters, `title`,
               `categories`, and the open and close times. Default false.
 
-          leagues: Comma-separated leagues. Keeps events of any of them, ignoring case.
+          leagues: Comma-separated leagues. Keeps events of any of them, ignoring case. An empty
+              value is the same as omitting it.
 
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
               markets, in any status; the other filters still apply. Ids that match no market
-              are reported: `207`, or `404` when none match.
+              are reported: `207`, or `404` when none match. An empty value returns `400`.
 
           market_types: Comma-separated market types, such as `Games` or `Futures`. Keeps events with
               any of them, ignoring case. A value that ends in `s` also matches without it:
-              `Games` matches the market type `Game`.
+              `Games` matches the market type `Game`. An empty value is the same as omitting
+              it.
 
           min_volume_24h: Keeps events whose markets in the listing traded at least this many contracts in
               the last 24 hours, summed. Events with no stored volume are dropped. Must not be
@@ -1197,7 +1205,8 @@ class AsyncInstrumentsResource(AsyncAPIResource):
               that matches nothing is replaced by up to three close spellings. Without
               `sort_by`, orders by relevance, closest spellings first.
 
-          series_codes: Comma-separated series codes. Keeps events of those series, ignoring case.
+          series_codes: Comma-separated series codes. Keeps events of those series, ignoring case. An
+              empty value is the same as omitting it.
 
           sort_by: Sort key. Defaults to relevance when `search` is set, else the event code.
               Events with no value for a volume or move key come last in both directions. Ties
@@ -1210,9 +1219,11 @@ class AsyncInstrumentsResource(AsyncAPIResource):
               market is settled). Keeps events matching any listed status, judged over all of
               an event's markets; an event's `status` is the value it matches. Listing
               `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
-              does. Unrecognized values are ignored.
+              does. Unrecognized values are ignored. An empty value is the same as omitting
+              it.
 
-          tags: Comma-separated tags. Keeps events with any of them, ignoring case.
+          tags: Comma-separated tags. Keeps events with any of them, ignoring case. An empty
+              value is the same as omitting it.
 
           extra_headers: Send extra headers
 
@@ -1261,13 +1272,13 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         self,
         *,
         event_code: str | Omit = omit,
-        market_ids: str | Omit = omit,
+        market_ids: SequenceNotStr[str] | Omit = omit,
         min_volume_24h: str | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         sort_by: Literal["VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"] | Omit = omit,
         sort_direction: Literal["ASC", "DESC"] | Omit = omit,
-        statuses: str | Omit = omit,
+        statuses: List[Literal["OPEN", "UNOPENED", "PAUSED", "CLOSED", "SETTLED"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1313,7 +1324,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
 
           market_ids: Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually
               exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction`
-              or `min_volume_24h`.
+              or `min_volume_24h`. An empty value returns `400`.
 
           min_volume_24h: Keeps markets traded at least this many contracts in the last 24 hours. Markets
               with no stored volume are dropped. Must not be negative.
@@ -1334,7 +1345,8 @@ class AsyncInstrumentsResource(AsyncAPIResource):
           statuses: Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
               `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
               status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
-              accepted. Unrecognized values are ignored.
+              accepted. Unrecognized values are ignored. An empty value is the same as
+              omitting it.
 
           extra_headers: Send extra headers
 
@@ -1371,7 +1383,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
     async def get_prediction_series(
         self,
         *,
-        categories: str | Omit = omit,
+        categories: SequenceNotStr[str] | Omit = omit,
         page_size: int | Omit = omit,
         page_token: Union[str, Base64FileInput] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1396,7 +1408,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
 
         Args:
           categories: Comma-separated categories. Keeps series with a market in any of them, ignoring
-              case.
+              case. An empty value is the same as omitting it.
 
           page_size: The number of items to return per page. Only used when page_token is not
               provided. A value of 0 is rejected; a value above the maximum is treated as the

@@ -5,17 +5,18 @@ from __future__ import annotations
 from typing import Union
 from typing_extensions import Annotated, TypedDict
 
-from ..._types import Base64FileInput
+from ..._types import SequenceNotStr, Base64FileInput
 from ..._utils import PropertyInfo
 
 __all__ = ["InstrumentGetPredictionSeriesParams"]
 
 
 class InstrumentGetPredictionSeriesParams(TypedDict, total=False):
-    categories: str
+    categories: SequenceNotStr[str]
     """Comma-separated categories.
 
-    Keeps series with a market in any of them, ignoring case.
+    Keeps series with a market in any of them, ignoring case. An empty value is the
+    same as omitting it.
     """
 
     page_size: int

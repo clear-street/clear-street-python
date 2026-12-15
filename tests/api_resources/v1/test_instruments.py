@@ -187,7 +187,7 @@ class TestInstruments:
     @parametrize
     def test_method_get_prediction_events_with_all_params(self, client: ClearStreet) -> None:
         instrument = client.v1.instruments.get_prediction_events(
-            categories="categories",
+            categories=["string"],
             close_at={
                 "gt": "gt",
                 "gte": "gte",
@@ -203,9 +203,9 @@ class TestInstruments:
             frequencies=["FIFTEEN_MIN"],
             include_markets=True,
             include_settled=True,
-            leagues="leagues",
-            market_ids="market_ids",
-            market_types="market_types",
+            leagues=["string"],
+            market_ids=["string"],
+            market_types=["string"],
             min_volume_24h="min_volume_24h",
             open_at={
                 "gt": "gt",
@@ -216,11 +216,11 @@ class TestInstruments:
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
             search="search",
-            series_codes="series_codes",
+            series_codes=["string"],
             sort_by="OPEN_AT",
             sort_direction="ASC",
-            statuses="statuses",
-            tags="tags",
+            statuses=["ACTIVE"],
+            tags=["string"],
         )
         assert_matches_type(InstrumentGetPredictionEventsResponse, instrument, path=["response"])
 
@@ -253,13 +253,13 @@ class TestInstruments:
     def test_method_get_prediction_markets_with_all_params(self, client: ClearStreet) -> None:
         instrument = client.v1.instruments.get_prediction_markets(
             event_code="event_code",
-            market_ids="market_ids",
+            market_ids=["string"],
             min_volume_24h="min_volume_24h",
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
             sort_by="VOLUME",
             sort_direction="ASC",
-            statuses="statuses",
+            statuses=["OPEN"],
         )
         assert_matches_type(InstrumentGetPredictionMarketsResponse, instrument, path=["response"])
 
@@ -291,7 +291,7 @@ class TestInstruments:
     @parametrize
     def test_method_get_prediction_series_with_all_params(self, client: ClearStreet) -> None:
         instrument = client.v1.instruments.get_prediction_series(
-            categories="categories",
+            categories=["string"],
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
         )
@@ -528,7 +528,7 @@ class TestAsyncInstruments:
     @parametrize
     async def test_method_get_prediction_events_with_all_params(self, async_client: AsyncClearStreet) -> None:
         instrument = await async_client.v1.instruments.get_prediction_events(
-            categories="categories",
+            categories=["string"],
             close_at={
                 "gt": "gt",
                 "gte": "gte",
@@ -544,9 +544,9 @@ class TestAsyncInstruments:
             frequencies=["FIFTEEN_MIN"],
             include_markets=True,
             include_settled=True,
-            leagues="leagues",
-            market_ids="market_ids",
-            market_types="market_types",
+            leagues=["string"],
+            market_ids=["string"],
+            market_types=["string"],
             min_volume_24h="min_volume_24h",
             open_at={
                 "gt": "gt",
@@ -557,11 +557,11 @@ class TestAsyncInstruments:
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
             search="search",
-            series_codes="series_codes",
+            series_codes=["string"],
             sort_by="OPEN_AT",
             sort_direction="ASC",
-            statuses="statuses",
-            tags="tags",
+            statuses=["ACTIVE"],
+            tags=["string"],
         )
         assert_matches_type(InstrumentGetPredictionEventsResponse, instrument, path=["response"])
 
@@ -594,13 +594,13 @@ class TestAsyncInstruments:
     async def test_method_get_prediction_markets_with_all_params(self, async_client: AsyncClearStreet) -> None:
         instrument = await async_client.v1.instruments.get_prediction_markets(
             event_code="event_code",
-            market_ids="market_ids",
+            market_ids=["string"],
             min_volume_24h="min_volume_24h",
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
             sort_by="VOLUME",
             sort_direction="ASC",
-            statuses="statuses",
+            statuses=["OPEN"],
         )
         assert_matches_type(InstrumentGetPredictionMarketsResponse, instrument, path=["response"])
 
@@ -632,7 +632,7 @@ class TestAsyncInstruments:
     @parametrize
     async def test_method_get_prediction_series_with_all_params(self, async_client: AsyncClearStreet) -> None:
         instrument = await async_client.v1.instruments.get_prediction_series(
-            categories="categories",
+            categories=["string"],
             page_size=1,
             page_token="U3RhaW5sZXNzIHJvY2tz",
         )

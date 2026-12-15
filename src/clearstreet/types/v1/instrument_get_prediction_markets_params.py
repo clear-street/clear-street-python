@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Union
+from typing import List, Union
 from typing_extensions import Literal, Annotated, TypedDict
 
-from ..._types import Base64FileInput
+from ..._types import SequenceNotStr, Base64FileInput
 from ..._utils import PropertyInfo
 
 __all__ = ["InstrumentGetPredictionMarketsParams"]
@@ -19,11 +19,11 @@ class InstrumentGetPredictionMarketsParams(TypedDict, total=False):
     market.
     """
 
-    market_ids: str
+    market_ids: SequenceNotStr[str]
     """Comma-separated market ids (UUID) or tickers, 1-100, in any status.
 
     Mutually exclusive with `event_code`, and not combinable with `sort_by`,
-    `sort_direction` or `min_volume_24h`.
+    `sort_direction` or `min_volume_24h`. An empty value returns `400`.
     """
 
     min_volume_24h: str
@@ -56,10 +56,11 @@ class InstrumentGetPredictionMarketsParams(TypedDict, total=False):
     sort_direction: Literal["ASC", "DESC"]
     """Sort direction. Defaults to ascending."""
 
-    statuses: str
+    statuses: List[Literal["OPEN", "UNOPENED", "PAUSED", "CLOSED", "SETTLED"]]
     """
     Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
     `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
     status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
-    accepted. Unrecognized values are ignored.
+    accepted. Unrecognized values are ignored. An empty value is the same as
+    omitting it.
     """

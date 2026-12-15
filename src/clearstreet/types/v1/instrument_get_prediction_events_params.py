@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import List, Union
 from typing_extensions import Literal, Annotated, TypedDict
 
-from ..._types import Base64FileInput
+from ..._types import SequenceNotStr, Base64FileInput
 from ..._utils import PropertyInfo
 from .prediction_series_frequency import PredictionSeriesFrequency
 
@@ -13,10 +13,11 @@ __all__ = ["InstrumentGetPredictionEventsParams", "CloseAt", "EventAt", "OpenAt"
 
 
 class InstrumentGetPredictionEventsParams(TypedDict, total=False):
-    categories: str
+    categories: SequenceNotStr[str]
     """Comma-separated categories.
 
-    Keeps events with a listable market in any of them, ignoring case.
+    Keeps events with a listable market in any of them, ignoring case. An empty
+    value is the same as omitting it.
     """
 
     close_at: CloseAt
@@ -44,21 +45,27 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     `categories`, and the open and close times. Default false.
     """
 
-    leagues: str
-    """Comma-separated leagues. Keeps events of any of them, ignoring case."""
+    leagues: SequenceNotStr[str]
+    """Comma-separated leagues.
 
-    market_ids: str
+    Keeps events of any of them, ignoring case. An empty value is the same as
+    omitting it.
+    """
+
+    market_ids: SequenceNotStr[str]
     """Comma-separated market ids (UUID) or tickers, 1-100.
 
     Keeps events of those markets, in any status; the other filters still apply. Ids
-    that match no market are reported: `207`, or `404` when none match.
+    that match no market are reported: `207`, or `404` when none match. An empty
+    value returns `400`.
     """
 
-    market_types: str
+    market_types: SequenceNotStr[str]
     """Comma-separated market types, such as `Games` or `Futures`.
 
     Keeps events with any of them, ignoring case. A value that ends in `s` also
-    matches without it: `Games` matches the market type `Game`.
+    matches without it: `Games` matches the market type `Game`. An empty value is
+    the same as omitting it.
     """
 
     min_volume_24h: str
@@ -92,8 +99,12 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     `sort_by`, orders by relevance, closest spellings first.
     """
 
-    series_codes: str
-    """Comma-separated series codes. Keeps events of those series, ignoring case."""
+    series_codes: SequenceNotStr[str]
+    """Comma-separated series codes.
+
+    Keeps events of those series, ignoring case. An empty value is the same as
+    omitting it.
+    """
 
     sort_by: Literal["OPEN_AT", "CLOSE_AT", "EVENT_AT", "VOLUME", "VOLUME_24H", "PRICE_MOVE_24H"]
     """Sort key.
@@ -106,18 +117,23 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     sort_direction: Literal["ASC", "DESC"]
     """Sort direction. Defaults to ascending. Ignored when sorting by relevance."""
 
-    statuses: str
+    statuses: List[Literal["ACTIVE", "UPCOMING", "SETTLED"]]
     """
     Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open),
     `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every
     market is settled). Keeps events matching any listed status, judged over all of
     an event's markets; an event's `status` is the value it matches. Listing
     `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
-    does. Unrecognized values are ignored.
+    does. Unrecognized values are ignored. An empty value is the same as omitting
+    it.
     """
 
-    tags: str
-    """Comma-separated tags. Keeps events with any of them, ignoring case."""
+    tags: SequenceNotStr[str]
+    """Comma-separated tags.
+
+    Keeps events with any of them, ignoring case. An empty value is the same as
+    omitting it.
+    """
 
 
 class CloseAt(TypedDict, total=False):
