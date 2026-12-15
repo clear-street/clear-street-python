@@ -6,6 +6,7 @@ from datetime import datetime
 from ..._models import BaseModel
 from .prediction_event_status import PredictionEventStatus
 from .prediction_market_summary import PredictionMarketSummary
+from .prediction_series_frequency import PredictionSeriesFrequency
 
 __all__ = ["PredictionEvent"]
 
@@ -46,6 +47,9 @@ class PredictionEvent(BaseModel):
 
     featured_image_url: Optional[str] = None
     """Featured image of the event. Absent when Kalshi has none."""
+
+    frequency: Optional[PredictionSeriesFrequency] = None
+    """How often a prediction market series recurs."""
 
     image_url: Optional[str] = None
     """Image of the series the event belongs to. Absent when Kalshi has none."""

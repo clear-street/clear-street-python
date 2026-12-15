@@ -231,6 +231,7 @@ from clearstreet.types.v1 import (
     PredictionMarketSummary,
     PredictionMarkets,
     PredictionSeries,
+    PredictionSeriesFrequency,
     PredictionSeriesList,
     ShortableAttribute,
     StrikeType,

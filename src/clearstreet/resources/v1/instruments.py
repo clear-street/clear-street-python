@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import List, Union, Optional
 from datetime import date
 from typing_extensions import Literal
 
@@ -39,6 +39,7 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.v1.instrument_id_or_symbol import InstrumentIDOrSymbol
+from ...types.v1.prediction_series_frequency import PredictionSeriesFrequency
 from ...types.v1.instrument_get_instruments_response import InstrumentGetInstrumentsResponse
 from ...types.v1.instrument_search_instruments_response import InstrumentSearchInstrumentsResponse
 from ...types.v1.instrument_get_instrument_by_id_response import InstrumentGetInstrumentByIDResponse
@@ -322,6 +323,7 @@ class InstrumentsResource(SyncAPIResource):
         categories: str | Omit = omit,
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
         event_at: instrument_get_prediction_events_params.EventAt | Omit = omit,
+        frequencies: List[PredictionSeriesFrequency] | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
         leagues: str | Omit = omit,
@@ -421,6 +423,14 @@ class InstrumentsResource(SyncAPIResource):
           categories: Comma-separated categories. Keeps events with a listable market in any of them,
               ignoring case.
 
+          frequencies: > **Alpha** — this parameter is experimental and may change or be removed at any
+              > time.
+
+              Comma-separated series frequencies: `FIFTEEN_MIN`, `HOURLY`, `DAILY`, `WEEKLY`,
+              `MONTHLY`, `QUARTERLY`, `ANNUAL`, `ONE_OFF`, `CUSTOM`. Keeps events matching any
+              listed frequency, ignoring case. Unrecognized values are ignored. A supplied
+              list with no recognized values matches no events.
+
           include_markets: Embed a summary of every market of each event, in any status. Default false.
 
           include_settled: Also list settled and expired events, not only events with a listable market.
@@ -491,6 +501,7 @@ class InstrumentsResource(SyncAPIResource):
                         "categories": categories,
                         "close_at": close_at,
                         "event_at": event_at,
+                        "frequencies": frequencies,
                         "include_markets": include_markets,
                         "include_settled": include_settled,
                         "leagues": leagues,
@@ -1045,6 +1056,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
         categories: str | Omit = omit,
         close_at: instrument_get_prediction_events_params.CloseAt | Omit = omit,
         event_at: instrument_get_prediction_events_params.EventAt | Omit = omit,
+        frequencies: List[PredictionSeriesFrequency] | Omit = omit,
         include_markets: bool | Omit = omit,
         include_settled: bool | Omit = omit,
         leagues: str | Omit = omit,
@@ -1144,6 +1156,14 @@ class AsyncInstrumentsResource(AsyncAPIResource):
           categories: Comma-separated categories. Keeps events with a listable market in any of them,
               ignoring case.
 
+          frequencies: > **Alpha** — this parameter is experimental and may change or be removed at any
+              > time.
+
+              Comma-separated series frequencies: `FIFTEEN_MIN`, `HOURLY`, `DAILY`, `WEEKLY`,
+              `MONTHLY`, `QUARTERLY`, `ANNUAL`, `ONE_OFF`, `CUSTOM`. Keeps events matching any
+              listed frequency, ignoring case. Unrecognized values are ignored. A supplied
+              list with no recognized values matches no events.
+
           include_markets: Embed a summary of every market of each event, in any status. Default false.
 
           include_settled: Also list settled and expired events, not only events with a listable market.
@@ -1214,6 +1234,7 @@ class AsyncInstrumentsResource(AsyncAPIResource):
                         "categories": categories,
                         "close_at": close_at,
                         "event_at": event_at,
+                        "frequencies": frequencies,
                         "include_markets": include_markets,
                         "include_settled": include_settled,
                         "leagues": leagues,

@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Union
+from typing import List, Union
 from typing_extensions import Literal, Annotated, TypedDict
 
 from ..._types import Base64FileInput
 from ..._utils import PropertyInfo
+from .prediction_series_frequency import PredictionSeriesFrequency
 
 __all__ = ["InstrumentGetPredictionEventsParams", "CloseAt", "EventAt", "OpenAt"]
 
@@ -21,6 +22,17 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     close_at: CloseAt
 
     event_at: EventAt
+
+    frequencies: List[PredictionSeriesFrequency]
+    """
+    > **Alpha** — this parameter is experimental and may change or be removed at any
+    > time.
+
+    Comma-separated series frequencies: `FIFTEEN_MIN`, `HOURLY`, `DAILY`, `WEEKLY`,
+    `MONTHLY`, `QUARTERLY`, `ANNUAL`, `ONE_OFF`, `CUSTOM`. Keeps events matching any
+    listed frequency, ignoring case. Unrecognized values are ignored. A supplied
+    list with no recognized values matches no events.
+    """
 
     include_markets: bool
     """Embed a summary of every market of each event, in any status. Default false."""
