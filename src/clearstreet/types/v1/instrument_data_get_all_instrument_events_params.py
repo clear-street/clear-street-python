@@ -10,7 +10,7 @@ from ..._utils import PropertyInfo
 from .all_events_event_type import AllEventsEventType
 from .instrument_id_or_symbol import InstrumentIDOrSymbol
 
-__all__ = ["InstrumentDataGetAllInstrumentEventsParams"]
+__all__ = ["InstrumentDataGetAllInstrumentEventsParams", "MarketCap"]
 
 
 class InstrumentDataGetAllInstrumentEventsParams(TypedDict, total=False):
@@ -30,6 +30,8 @@ class InstrumentDataGetAllInstrumentEventsParams(TypedDict, total=False):
     symbols). Example: `instrument_ids=550e8400-e29b-41d4-a716-446655440000,AAPL`.
     """
 
+    market_cap: MarketCap
+
     page_size: int
     """The number of items to return per page.
 
@@ -45,3 +47,45 @@ class InstrumentDataGetAllInstrumentEventsParams(TypedDict, total=False):
 
     to_date: str
     """The end date for the query range, inclusive (YYYY-MM-DD)."""
+
+
+class MarketCap(TypedDict, total=False):
+    gt: float
+    """
+    Return only rows where the instrument's current market cap in USD is strictly
+    greater than the given value. Events for instruments with no market cap are
+    excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+    non-negative number (no scientific notation). See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for combining bounds. Returns 400 if the resulting range is inverted.
+    """
+
+    gte: float
+    """
+    Return only rows where the instrument's current market cap in USD is greater
+    than or equal to the given value. Events for instruments with no market cap are
+    excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+    non-negative number (no scientific notation). See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for combining bounds. Returns 400 if the resulting range is inverted.
+    """
+
+    lt: float
+    """
+    Return only rows where the instrument's current market cap in USD is strictly
+    less than the given value. Events for instruments with no market cap are
+    excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+    non-negative number (no scientific notation). See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for combining bounds. Returns 400 if the resulting range is inverted.
+    """
+
+    lte: float
+    """
+    Return only rows where the instrument's current market cap in USD is less than
+    or equal to the given value. Events for instruments with no market cap are
+    excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+    non-negative number (no scientific notation). See
+    [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+    for combining bounds. Returns 400 if the resulting range is inverted.
+    """
