@@ -88,6 +88,10 @@ class PositionsResource(SyncAPIResource):
         or `CANCEL_FAILED` state arrives asynchronously and is observable via subsequent
         GETs.
 
+        Only an `EXERCISE` can be cancelled. `DO_NOT_EXERCISE` and `CONTRARY_EXERCISE`
+        instructions go to the clearing house as soon as they are submitted and are
+        final; cancelling one is rejected with reason `CANCEL_NOT_PERMITTED`.
+
         Args:
           extra_headers: Send extra headers
 
@@ -440,6 +444,10 @@ class AsyncPositionsResource(AsyncAPIResource):
         the updated instruction with status `CANCEL_REQUESTED`. The terminal `CANCELLED`
         or `CANCEL_FAILED` state arrives asynchronously and is observable via subsequent
         GETs.
+
+        Only an `EXERCISE` can be cancelled. `DO_NOT_EXERCISE` and `CONTRARY_EXERCISE`
+        instructions go to the clearing house as soon as they are submitted and are
+        final; cancelling one is rejected with reason `CANCEL_NOT_PERMITTED`.
 
         Args:
           extra_headers: Send extra headers

@@ -22,8 +22,9 @@ class PositionInstruction(BaseModel):
 
     client_instruction_id: str
     """
-    Caller-supplied idempotency key echoed from the submit request; the
-    server-assigned fallback when none was supplied.
+    Caller-supplied reference echoed from the submit request; the server-assigned
+    fallback when none was supplied. Not required to be unique; address the
+    instruction by `id`.
     """
 
     instruction_type: PositionInstructionType

@@ -27,7 +27,11 @@ class PositionInstructionSubmissionRequestParam(TypedDict, total=False):
     """Number of contracts to include in the instruction."""
 
     client_instruction_id: Optional[str]
-    """Caller-supplied idempotency key.
-
-    Echoed on the response. The server generates a unique id when omitted.
+    """
+    Caller-supplied reference, echoed on the response; the server generates one when
+    omitted. Not required to be unique and never used to address the instruction:
+    cancel and look it up by the server-assigned `id`. Resubmitting an instruction
+    that is still live for the same contract, instruction type and business day is
+    rejected with `DUPLICATE_INSTRUCTION`, whose `existing_id` is the live
+    instruction's `id`.
     """
