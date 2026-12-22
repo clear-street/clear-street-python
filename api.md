@@ -312,6 +312,8 @@ from clearstreet.types.v1 import (
     PrefillCancelOrderRequest,
     PrefillModifyOrderAction,
     PrefillModifyOrderRequest,
+    PrefillNewMultilegOrderAction,
+    PrefillNewMultilegOrderRequest,
     PrefillNewOrderAction,
     PrefillNewOrderRequest,
     PrefillOrderAction,

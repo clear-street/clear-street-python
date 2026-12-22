@@ -334,10 +334,7 @@ class OrdersResource(SyncAPIResource):
 
           instrument_type: Instrument type filter (e.g., COMMON_STOCK, OPTION)
 
-          is_multi_leg: > **Alpha** — this parameter is experimental and may change or be removed at any
-              > time.
-
-              Filter by whether the order is a multileg strategy. Omitted returns all orders;
+          is_multi_leg: Filter by whether the order is a multileg strategy. Omitted returns all orders;
               true returns only multileg orders; false excludes them.
 
           order_ids: Comma-separated list of order identifiers. Each value may be an order's `id` or
@@ -824,10 +821,7 @@ class AsyncOrdersResource(AsyncAPIResource):
 
           instrument_type: Instrument type filter (e.g., COMMON_STOCK, OPTION)
 
-          is_multi_leg: > **Alpha** — this parameter is experimental and may change or be removed at any
-              > time.
-
-              Filter by whether the order is a multileg strategy. Omitted returns all orders;
+          is_multi_leg: Filter by whether the order is a multileg strategy. Omitted returns all orders;
               true returns only multileg orders; false excludes them.
 
           order_ids: Comma-separated list of order identifiers. Each value may be an order's `id` or

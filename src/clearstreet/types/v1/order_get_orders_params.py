@@ -27,12 +27,10 @@ class OrderGetOrdersParams(TypedDict, total=False):
     """Instrument type filter (e.g., COMMON_STOCK, OPTION)"""
 
     is_multi_leg: bool
-    """
-    > **Alpha** — this parameter is experimental and may change or be removed at any
-    > time.
+    """Filter by whether the order is a multileg strategy.
 
-    Filter by whether the order is a multileg strategy. Omitted returns all orders;
-    true returns only multileg orders; false excludes them.
+    Omitted returns all orders; true returns only multileg orders; false excludes
+    them.
     """
 
     order_ids: SequenceNotStr[str]

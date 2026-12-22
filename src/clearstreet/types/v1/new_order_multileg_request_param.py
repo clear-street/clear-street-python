@@ -13,16 +13,26 @@ __all__ = ["NewOrderMultilegRequestParam"]
 
 
 class NewOrderMultilegRequestParam(TypedDict, total=False):
-    """Request to submit a new multileg order strategy."""
+    """
+    Request to submit a new multileg order strategy.
+    Replace the example option symbols with contracts available to trade.
+    """
 
     legs: Required[Iterable[NewOrderMultilegLegRequestParam]]
-    """Legs that compose the strategy."""
+    """Legs that compose the strategy.
+
+    A strategy has 2 to 4 legs on one underlier and must form a supported strategy.
+    """
 
     order_type: Required[RequestOrderType]
-    """Type of order (currently MARKET or LIMIT for multileg strategy submission)"""
+    """Type of order. A multileg order accepts `MARKET` or `LIMIT` only."""
 
     time_in_force: Required[RequestTimeInForce]
-    """Time in force"""
+    """Time in force.
+
+    `MARKET` orders require `DAY`. `LIMIT` orders accept `DAY` or
+    `GOOD_TILL_CANCEL`.
+    """
 
     id: Optional[str]
     """Optional client-provided unique ID (idempotency).
@@ -31,7 +41,15 @@ class NewOrderMultilegRequestParam(TypedDict, total=False):
     """
 
     limit_price: Optional[str]
-    """Strategy price, required for LIMIT orders."""
+    """Net price per strategy unit.
+
+    Required for `LIMIT` orders. A positive price is a debit, a negative price is a
+    credit, and zero is allowed.
+    """
 
     quantity: str
-    """Optional strategy-level quantity. Multiplies leg quantities. Defaults to 1."""
+    """Number of strategy units to trade.
+
+    The quantity of each leg is `quantity` multiplied by the leg's `ratio`. Defaults
+    to 1.
+    """

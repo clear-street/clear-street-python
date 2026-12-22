@@ -21,10 +21,9 @@ class OrderLeg(BaseModel):
 
     average_fill_price: Optional[str] = None
     """
-    Average fill price for this leg across its executions, as reported by the venue
-    (FIX 6 on an individual-leg 442=2 execution report). `null` when the leg has no
-    fills (no data), not `0`. When a null/undefined value is observed, it indicates
-    that there is no available data.
+    Average fill price for this leg across its executions, as reported by the venue.
+    `null` when the leg has no fills (no data), not `0`. When a null/undefined value
+    is observed, it indicates that there is no available data.
     """
 
     instrument_id: Optional[str] = None

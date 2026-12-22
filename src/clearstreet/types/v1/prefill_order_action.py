@@ -3,9 +3,20 @@
 from typing import Union
 from typing_extensions import Literal, TypeAlias
 
-from . import prefill_new_order_action, prefill_cancel_order_action, prefill_modify_order_action
+from . import (
+    prefill_new_order_action,
+    prefill_cancel_order_action,
+    prefill_modify_order_action,
+    prefill_new_multileg_order_action,
+)
 
-__all__ = ["PrefillOrderAction", "PrefillNewOrderAction", "PrefillCancelOrderAction", "PrefillModifyOrderAction"]
+__all__ = [
+    "PrefillOrderAction",
+    "PrefillNewOrderAction",
+    "PrefillCancelOrderAction",
+    "PrefillModifyOrderAction",
+    "PrefillNewMultilegOrderAction",
+]
 
 
 class PrefillNewOrderAction(prefill_new_order_action.PrefillNewOrderAction):
@@ -26,4 +37,12 @@ class PrefillModifyOrderAction(prefill_modify_order_action.PrefillModifyOrderAct
     action_type: Literal["MODIFY"]
 
 
-PrefillOrderAction: TypeAlias = Union[PrefillNewOrderAction, PrefillCancelOrderAction, PrefillModifyOrderAction]
+class PrefillNewMultilegOrderAction(prefill_new_multileg_order_action.PrefillNewMultilegOrderAction):
+    """Create one or more new multileg strategy orders."""
+
+    action_type: Literal["NEW_MULTILEG"]
+
+
+PrefillOrderAction: TypeAlias = Union[
+    PrefillNewOrderAction, PrefillCancelOrderAction, PrefillModifyOrderAction, PrefillNewMultilegOrderAction
+]

@@ -12,6 +12,10 @@ class PrefillModifyOrderRequest(BaseModel):
     """Request to replace (modify) an existing order
 
     At least one field must be provided.
+
+    A multileg replacement accepts only `quantity` and `limit_price`. Setting any
+    other replace field returns HTTP 400. The engine rejects a multileg
+    replacement until the leg fills match the strategy ratios.
     """
 
     account_id: Optional[int] = None

@@ -80,10 +80,13 @@ class Order(BaseModel):
     """Type of order (MARKET, LIMIT, etc.)"""
 
     quantity: str
-    """Total order quantity"""
+    """Total order quantity. For a multileg order, the number of strategy units."""
 
     side: Side
-    """Side of the order (BUY or SELL)"""
+    """Side of the order (BUY or SELL).
+
+    Always `BUY` for a multileg order; each leg reports its own side in `legs[]`.
+    """
 
     status: OrderStatus
     """Current status of the order"""
@@ -169,12 +172,7 @@ class Order(BaseModel):
     """
 
     legs: Optional[List[OrderLeg]] = None
-    """
-    > **Alpha** — this field is experimental and may change or be removed at any
-    > time.
-
-    Individual legs of a multileg strategy order. Omitted for single-leg orders.
-    """
+    """Individual legs of a multileg strategy order. Omitted for single-leg orders."""
 
     limit_offset: Optional[str] = None
     """
@@ -263,10 +261,11 @@ class Order(BaseModel):
     underlying_instrument_id: Optional[str] = None
     """Instrument ID of the option's underlying instrument.
 
-    Populated only for options orders. A `null` means one of two things: the order
-    is not an option, so the field does not apply; or the order is an option whose
-    underlier has not yet been resolved. When a null/undefined value is observed, it
-    indicates it does not apply.
+    Populated only for options orders. A `null` means one of three things: the order
+    is not an option, so the field does not apply; the order is an option whose
+    underlier has not yet been resolved; or the order is a multileg strategy, whose
+    legs report their own underliers in `legs[]`. When a null/undefined value is
+    observed, it indicates it does not apply.
     """
 
     underlying_instrument_type: Optional[SecurityType] = None

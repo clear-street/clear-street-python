@@ -15,17 +15,20 @@ __all__ = ["NewOrderMultilegLegRequestParam"]
 class NewOrderMultilegLegRequestParam(TypedDict, total=False):
     """A single leg in a multileg strategy request."""
 
+    instrument_id: Required[SecurityIdentifier]
+    """Trading symbol (e.g. "AAPL" or OSI symbol for options)"""
+
+    position_intent: Required[RequestPositionEffect]
+    """Open or close intent for this leg. Use `OPEN` or `CLOSE`."""
+
     ratio: Required[str]
-    """Ratio for the leg."""
+    """Positive whole number of contracts this leg trades per strategy unit.
+
+    The ratios across all legs must be in lowest terms: send 1 and 1, not 2 and 2.
+    """
 
     side: Required[Side]
     """Leg side (BUY or SELL)."""
 
     id: Optional[str]
-    """Optional leg reference identifier."""
-
-    instrument_id: Optional[SecurityIdentifier]
-    """Trading symbol (e.g. "AAPL" or OSI symbol for options)"""
-
-    position_intent: Optional[RequestPositionEffect]
-    """Required. Open/close intent for this leg."""
+    """Optional client reference for the leg. The order response does not return it."""

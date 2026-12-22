@@ -63,12 +63,9 @@ class Execution(BaseModel):
     """
 
     legs: Optional[List[ExecutionLeg]] = None
-    """
-    > **Alpha** — this field is experimental and may change or be removed at any
-    > time.
+    """Individual legs of a strategy-level multileg fill.
 
-    Individual legs of a strategy-level multileg fill. Omitted for single-security
-    and individual-leg fills.
+    Omitted for single-security and individual-leg fills.
     """
 
     price: Optional[str] = None
