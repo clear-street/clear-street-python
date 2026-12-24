@@ -13,6 +13,10 @@ __all__ = ["ThreadCreateMessageParams"]
 
 class ThreadCreateMessageParams(TypedDict, total=False):
     text: Required[str]
+    """Follow-up message.
+
+    Tabs and line breaks are the only allowed control characters.
+    """
 
     account_id: Optional[int]
     """Selected account for creation or the first account-linked turn.

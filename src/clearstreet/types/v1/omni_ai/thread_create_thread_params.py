@@ -33,5 +33,10 @@ class ThreadCreateThreadParams(TypedDict, total=False):
     """Deep-insights target payload."""
 
     text: Optional[str]
+    """Instant-chat message.
+
+    Tabs and line breaks are the only allowed control characters.
+    """
 
     thesis: Optional[str]
+    """Research thesis. Tabs and line breaks are the only allowed control characters."""

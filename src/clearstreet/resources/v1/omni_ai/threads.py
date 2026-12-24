@@ -98,6 +98,8 @@ class ThreadsResource(SyncAPIResource):
         scope also returns 409 without accepting a turn.
 
         Args:
+          text: Follow-up message. Tabs and line breaks are the only allowed control characters.
+
           account_id: Selected account for creation or the first account-linked turn. Omit for an
               unlinked conversation. An existing account link remains authoritative even when
               another account is selected.
@@ -172,6 +174,11 @@ class ThreadsResource(SyncAPIResource):
           context: Snapshots for the first instant-chat message. Omit to attach no new context.
 
           target: Deep-insights target payload.
+
+          text: Instant-chat message. Tabs and line breaks are the only allowed control
+              characters.
+
+          thesis: Research thesis. Tabs and line breaks are the only allowed control characters.
 
           extra_headers: Send extra headers
 
@@ -489,6 +496,8 @@ class AsyncThreadsResource(AsyncAPIResource):
         scope also returns 409 without accepting a turn.
 
         Args:
+          text: Follow-up message. Tabs and line breaks are the only allowed control characters.
+
           account_id: Selected account for creation or the first account-linked turn. Omit for an
               unlinked conversation. An existing account link remains authoritative even when
               another account is selected.
@@ -563,6 +572,11 @@ class AsyncThreadsResource(AsyncAPIResource):
           context: Snapshots for the first instant-chat message. Omit to attach no new context.
 
           target: Deep-insights target payload.
+
+          text: Instant-chat message. Tabs and line breaks are the only allowed control
+              characters.
+
+          thesis: Research thesis. Tabs and line breaks are the only allowed control characters.
 
           extra_headers: Send extra headers
 
