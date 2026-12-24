@@ -8,4 +8,4 @@ __all__ = ["InstrumentGetPredictionEventsResponse"]
 
 class InstrumentGetPredictionEventsResponse(BaseResponse):
     data: PredictionEvents
-    """Prediction market events with at least one market that can currently be listed."""
+    """Prediction market events matching the request."""

@@ -9,7 +9,7 @@ __all__ = ["PredictionEvents"]
 
 
 class PredictionEvents(BaseModel):
-    """Prediction market events with at least one market that can currently be listed."""
+    """Prediction market events matching the request."""
 
     events: List[PredictionEvent]
     """Events in the requested order."""

@@ -24,6 +24,14 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
 
     event_at: EventAt
 
+    event_codes: SequenceNotStr[str]
+    """Comma-separated event codes, 1-100.
+
+    Matches case-insensitively. Looks up events in any status. The other filters
+    still apply. Unknown codes are reported in uppercase with `207`, or `404` when
+    none exist. An empty value returns `400`. Mutually exclusive with `market_ids`.
+    """
+
     frequencies: List[PredictionSeriesFrequency]
     """
     > **Alpha** — this parameter is experimental and may change or be removed at any
@@ -42,7 +50,8 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     """Also list settled and expired events, not only events with a listable market.
 
     Every market then counts as listable for the other filters, `title`,
-    `categories`, and the open and close times. Default false.
+    `categories`, and the open and close times. Default false. With `event_codes`,
+    every market counts regardless of this setting.
     """
 
     leagues: SequenceNotStr[str]
@@ -57,7 +66,7 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
 
     Keeps events of those markets, in any status; the other filters still apply. Ids
     that match no market are reported: `207`, or `404` when none match. An empty
-    value returns `400`.
+    value returns `400`. Mutually exclusive with `event_codes`.
     """
 
     market_types: SequenceNotStr[str]
@@ -94,9 +103,9 @@ class InstrumentGetPredictionEventsParams(TypedDict, total=False):
     """
     Keeps events whose code, series code, or a market's question or title contains
     every word, matched by prefix and English stem, ignoring case. Searches listable
-    events, or every event with `include_settled`. A word of four or more letters
-    that matches nothing is replaced by up to three close spellings. Without
-    `sort_by`, orders by relevance, closest spellings first.
+    events by default. A word of four or more letters that matches nothing is
+    replaced by up to three close spellings. Without `sort_by`, orders by relevance,
+    closest spellings first.
     """
 
     series_codes: SequenceNotStr[str]

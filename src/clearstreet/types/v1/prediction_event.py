@@ -86,10 +86,14 @@ class PredictionEvent(BaseModel):
     """The question of the event's first listable market, by symbol."""
 
     volume: Optional[str] = None
-    """Contracts traded over the lifetime of the event's markets in the listing,
-    summed.
+    """Sum of stored lifetime trade volumes for the event's markets in the listing.
 
-    Absent when no market has a stored value.
+    A lookup by `event_codes`, a listing with `include_settled=true`, or a listing
+    that requests `UPCOMING` or `SETTLED` in `statuses` can include markets of every
+    status. Other listings count only currently listable markets. Markets that stop
+    being refreshed contribute while their stats are retained. By default, stats are
+    eligible for pruning seven days after the last refresh, so the total can
+    decrease. Absent when no counted market has a stored volume.
     """
 
     volume_24h: Optional[str] = None
